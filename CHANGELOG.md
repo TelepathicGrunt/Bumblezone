@@ -1,3 +1,10 @@
+### **(V.7.20.1 Changes) (1.21.1 Minecraft)**
+
+#### Mod Compat:
+Make Cosmic Crystal Entity immune to Apotheosis's Execute Affix entirely. (The boss of White Sempiternal Sanctums)
+ A new damage type tag `the_bumblezone:cosmic_crystal_direct_die_call_immune` was added for people to add more modded damage type to if the mod calls `die` on the boss directly.
+
+
 ### **(V.7.20.0 Changes) (1.21.1 Minecraft)**
 
 #### Dimension:
