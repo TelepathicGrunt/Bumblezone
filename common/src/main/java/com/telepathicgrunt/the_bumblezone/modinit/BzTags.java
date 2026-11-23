@@ -224,6 +224,7 @@ public class BzTags {
     public static final TagKey<Enchantment> ENCHANT_SPECIAL_DEDICATED_COMPAT = TagKey.create(Registries.ENCHANTMENT, new ResourceLocation(Bumblezone.MODID, "dimension_teleportation/enchant_special_dedicated_compat"));
 
     public static final TagKey<DamageType> COSMIC_CRYSTAL_RESISTANT_TO = TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Bumblezone.MODID, "cosmic_crystal_resistant_to"));
+    public static final TagKey<DamageType> COSMIC_CRYSTAL_DIRECT_DIE_CALL_IMMUNE = TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Bumblezone.MODID, "cosmic_crystal_direct_die_call_immune"));
 
     public static final TagKey<SoundEvent> ESSENCE_EVENT_MUSIC = TagKey.create(Registries.SOUND_EVENT, new ResourceLocation(Bumblezone.MODID, "essence_event_music"));
 
