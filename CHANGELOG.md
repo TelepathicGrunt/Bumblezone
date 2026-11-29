@@ -1,3 +1,9 @@
+### **(V.7.19.9 Changes) (26.1.2 Minecraft)**
+
+#### Configs:
+(Fabric): Fixed missing translation for variantBeeAfterWorldgenSpawnRate config
+
+
 ### **(V.7.19.8 Changes) (26.1.2 Minecraft)**
 
 #### Dimension:
