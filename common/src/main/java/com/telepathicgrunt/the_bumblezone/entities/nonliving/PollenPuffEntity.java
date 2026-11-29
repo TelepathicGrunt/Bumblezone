@@ -43,6 +43,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.SupportType;
@@ -219,7 +220,7 @@ public class PollenPuffEntity extends ThrowableItemProjectile {
                 consumed = true;
             }
             else if ((!belowSideStateHasCollision && (sideState.isAir() || sideState.is(BlockTags.FIRE))) || (belowSideStateHasCollision && pileOfPollen.canSurvive(this.level(), impactSide) && sideState.canBeReplaced())) {
-                this.level().setBlock(impactSide, pileOfPollen, 3);
+                this.level().setBlock(impactSide, pileOfPollen, Block.UPDATE_ALL);
                 consumed = true;
             }
         }
@@ -312,7 +313,7 @@ public class PollenPuffEntity extends ThrowableItemProjectile {
                     }
                 }
 
-                this.level().setBlock(newPos, blockstate, 3);
+                this.level().setBlock(newPos, blockstate, Block.UPDATE_ALL);
                 blockstate.getBlock().setPlacedBy(this.level(), newPos, blockstate, fakePlayer, ItemStack.EMPTY);
 
                 if (this.getOwner() instanceof ServerPlayer serverPlayer && blockstate.is(BlockTags.FLOWERS)) {

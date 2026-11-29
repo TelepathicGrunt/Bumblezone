@@ -7,6 +7,7 @@ import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -51,7 +52,7 @@ public class StickyHoneyResidueFeature extends Feature<NoneFeatureConfiguration>
                     return false;
                 }
 
-                context.level().setBlock(context.origin(), honeyResidue, 3);
+                context.level().setBlock(context.origin(), honeyResidue, Block.UPDATE_ALL);
                 context.level().scheduleTick(context.origin(), honeyResidue.getBlock(), 0);
                 return true;
             }

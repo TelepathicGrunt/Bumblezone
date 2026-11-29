@@ -124,7 +124,7 @@ public class SuperCandleBase extends Block implements SimpleWaterloggedBlock, Su
     public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
         if (!state.getValue(WATERLOGGED) && fluidState.is(FluidTags.WATER) && fluidState.isSource()) {
             BlockState blockstate = state.setValue(WATERLOGGED, Boolean.TRUE);
-            level.setBlock(pos, blockstate, 3);
+            level.setBlock(pos, blockstate, Block.UPDATE_ALL);
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
             return true;
         }

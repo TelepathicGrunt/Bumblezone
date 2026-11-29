@@ -115,7 +115,7 @@ public class StickyHoneyRedstone extends StickyHoneyResidue {
         boolean flag1 = newPower > 0;
         if (oldRedstoneStrength != newPower) {
             BlockState newBlockstate = this.setRedstoneStrength(oldBlockstate, newPower);
-            world.setBlock(pos, newBlockstate, 2);
+            world.setBlock(pos, newBlockstate, Block.UPDATE_CLIENTS);
             this.updateNeighbors(oldBlockstate, world, pos);
         }
 

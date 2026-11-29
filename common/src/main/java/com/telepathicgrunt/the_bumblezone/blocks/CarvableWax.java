@@ -150,7 +150,7 @@ public class CarvableWax extends ProperFacingBlock {
     public InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos position, Player playerEntity, InteractionHand playerHand, BlockHitResult raytraceResult) {
         BlockState carvedState = tryCarve(itemStack, blockState, level, position, playerEntity, playerHand);
         if (carvedState != null) {
-            level.setBlock(position, carvedState, 3);
+            level.setBlock(position, carvedState, Block.UPDATE_ALL);
             return InteractionResult.SUCCESS;
         }
 

@@ -184,7 +184,7 @@ public class PileOfPollen extends FallingBlock {
     public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource random) {
         if (canFall(serverLevel.getBlockState(blockPos.below())) && blockPos.getY() >= serverLevel.getMinY()) {
             FallingBlockEntity fallingblockentity = new FallingBlockEntity(serverLevel, (double)blockPos.getX() + 0.5D, blockPos.getY(), (double)blockPos.getZ() + 0.5D, serverLevel.getBlockState(blockPos));
-            serverLevel.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 3);
+            serverLevel.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             this.falling(fallingblockentity);
             serverLevel.addFreshEntity(fallingblockentity);
         }
@@ -312,7 +312,7 @@ public class PileOfPollen extends FallingBlock {
                 ((FallingBlockEntityAccessor) entity).bumblezone$setBlockState(Blocks.AIR.defaultBlockState());
             }
             else {
-                level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 3);
+                level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                 if(level.isClientSide()) {
                     for(int i = 0; i < blockState.getValue(LAYERS) * 30; i++) {
                         spawnParticles(blockState, level, blockPos, level.getRandom(), true);
@@ -396,10 +396,10 @@ public class PileOfPollen extends FallingBlock {
                 ((BeeEntityInvoker)entity).bumblezone$callSetHasNectar(true);
                 ((Bee)entity).resetTicksWithoutNectarSinceExitingHive();
                 if(layerValueMinusOne == 0) {
-                    level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 3);
+                    level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                 }
                 else {
-                    level.setBlock(blockPos, blockState.setValue(LAYERS, layerValueMinusOne), 3);
+                    level.setBlock(blockPos, blockState.setValue(LAYERS, layerValueMinusOne), Block.UPDATE_ALL);
                 }
             }
 
@@ -480,7 +480,7 @@ public class PileOfPollen extends FallingBlock {
         if(initialLayerValue < 8) {
             int layerToMax = (8 - initialLayerValue);
             lastSetState = blockState.setValue(LAYERS, initialLayerValue + Math.min(layerToMax, layersToAdd));
-            level.setBlock(blockPos, lastSetState, 3);
+            level.setBlock(blockPos, lastSetState, Block.UPDATE_ALL);
             layersToAdd -= layerToMax;
         }
 
@@ -492,7 +492,7 @@ public class PileOfPollen extends FallingBlock {
             // Stack on top of this pile
             if(layersToAdd > 0 && (aboveState.isAir() || aboveState.is(BzTags.AIR_LIKE))) {
                 lastSetState = blockState.setValue(LAYERS, layersToAdd);
-                level.setBlock(blockPos.above(), blockState.setValue(LAYERS, layersToAdd), 3);
+                level.setBlock(blockPos.above(), blockState.setValue(LAYERS, layersToAdd), Block.UPDATE_ALL);
             }
 
             // Particles!

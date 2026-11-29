@@ -193,7 +193,7 @@ public class EssenceBlockPurple extends EssenceBlock {
                         serverLevel.destroyBlock(mutableBlockPos, true);
                     }
                     else if (!state.getFluidState().isEmpty()) {
-                        serverLevel.setBlock(mutableBlockPos, BzBlocks.HEAVY_AIR.get().defaultBlockState(), 3);
+                        serverLevel.setBlock(mutableBlockPos, BzBlocks.HEAVY_AIR.get().defaultBlockState(), Block.UPDATE_ALL);
                     }
                 }
             }

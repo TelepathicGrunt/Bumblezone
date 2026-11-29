@@ -44,7 +44,7 @@ public class AncientWaxSlab extends SlabBlock implements AncientWaxBase {
     public InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos position, Player playerEntity, InteractionHand playerHand, BlockHitResult raytraceResult) {
         BlockState swappedState = trySwap(itemStack, blockState, level, position, playerEntity, playerHand);
         if (swappedState != null) {
-            level.setBlock(position, swappedState, 3);
+            level.setBlock(position, swappedState, Block.UPDATE_ALL);
             return InteractionResult.SUCCESS;
         }
 

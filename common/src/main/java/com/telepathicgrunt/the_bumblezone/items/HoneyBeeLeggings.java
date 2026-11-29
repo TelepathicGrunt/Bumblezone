@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -97,10 +98,10 @@ public class HoneyBeeLeggings extends BeeArmor {
                     setPollinated(itemstack);
                     int newLevel = withinBlock.getValue(PileOfPollen.LAYERS) - 1;
                     if(newLevel == 0) {
-                        level.setBlock(livingEntity.blockPosition(), Blocks.AIR.defaultBlockState(), 3);
+                        level.setBlock(livingEntity.blockPosition(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                     }
                     else {
-                        level.setBlock(livingEntity.blockPosition(), withinBlock.setValue(PileOfPollen.LAYERS, newLevel), 3);
+                        level.setBlock(livingEntity.blockPosition(), withinBlock.setValue(PileOfPollen.LAYERS, newLevel), Block.UPDATE_ALL);
                     }
                 }
                 else if(random.nextFloat() < (((beeWearablesCount - 1) * 0.015f) + (isSprinting ? 0.015f : 0.00333f)) && withinBlock.is(BlockTags.FLOWERS)) {

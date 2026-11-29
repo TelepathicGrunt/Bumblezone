@@ -72,7 +72,7 @@ public class FilledPorousHoneycomb extends Block {
          * Player is harvesting the honey from this block if it is filled with honey
          */
         if (itemStack.getItem() == Items.GLASS_BOTTLE) {
-            world.setBlock(position, BzBlocks.POROUS_HONEYCOMB.get().defaultBlockState(), 3); // removed honey from this block
+            world.setBlock(position, BzBlocks.POROUS_HONEYCOMB.get().defaultBlockState(), Block.UPDATE_ALL); // removed honey from this block
             world.playSound(playerEntity, playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
             GeneralUtils.givePlayerItem(playerEntity, playerHand, new ItemStack(Items.HONEY_BOTTLE), false, true);
 
@@ -125,7 +125,7 @@ public class FilledPorousHoneycomb extends Block {
             state.is(BzBlocks.FILLED_POROUS_HONEYCOMB.get()))
         {
             beeEntity.heal(Math.min(4, beeEntity.getMaxHealth() - beeEntity.getHealth()));
-            level.setBlock(blockPos, BzBlocks.POROUS_HONEYCOMB.get().defaultBlockState(), 3);
+            level.setBlock(blockPos, BzBlocks.POROUS_HONEYCOMB.get().defaultBlockState(), Block.UPDATE_ALL);
 
             if(level.isClientSide()) return;
 

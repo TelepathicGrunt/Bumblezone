@@ -194,13 +194,13 @@ public class LifeEssence extends AbilityEssenceItem {
                 saplings.removeIf(sapling -> GeneralUtils.isInTag(BuiltInRegistries.BLOCK, BzTags.LIFE_FORCE_DISALLOWED_DEAD_BUSH_REVIVES_TO, sapling));
                 if (saplings.size() > 0) {
                     Block chosenSapling = saplings.get(level.getRandom().nextInt(saplings.size()));
-                    level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 2);
+                    level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
                     if (chosenSapling.defaultBlockState().canSurvive(level, blockPos)) {
-                        level.setBlock(blockPos, chosenSapling.defaultBlockState(), 3);
+                        level.setBlock(blockPos, chosenSapling.defaultBlockState(), Block.UPDATE_ALL);
                         grewBlock = true;
                     }
                     else {
-                        level.setBlock(blockPos, state, 2);
+                        level.setBlock(blockPos, state, Block.UPDATE_CLIENTS);
                     }
                 }
             }
@@ -208,7 +208,7 @@ public class LifeEssence extends AbilityEssenceItem {
                 if (!cropBlock.isMaxAge(state)) {
                     BlockState newState = cropBlock.getStateForAge(cropBlock.getAge(state) + 1);
                     newState = GeneralUtils.copyNonAgeProperties(state, newState);
-                    level.setBlock(blockPos, newState, 3);
+                    level.setBlock(blockPos, newState, Block.UPDATE_ALL);
                     grewBlock = true;
                 }
             }
@@ -217,7 +217,7 @@ public class LifeEssence extends AbilityEssenceItem {
                 if (age < 7) {
                     BlockState newState = state.setValue(StemBlock.AGE, age + 1);
                     newState = GeneralUtils.copyNonAgeProperties(state, newState);
-                    level.setBlock(blockPos, newState, 3);
+                    level.setBlock(blockPos, newState, Block.UPDATE_ALL);
                     grewBlock = true;
                 }
                 else if (age == 7 && doesNotHaveFruitNearby(level, stemBlock, blockPos)) {
@@ -230,7 +230,7 @@ public class LifeEssence extends AbilityEssenceItem {
                 if (age < NetherWartBlock.MAX_AGE) {
                     BlockState newState = state.setValue(NetherWartBlock.AGE, age + 1);
                     newState = GeneralUtils.copyNonAgeProperties(state, newState);
-                    level.setBlock(blockPos, newState, 3);
+                    level.setBlock(blockPos, newState, Block.UPDATE_ALL);
                     grewBlock = true;
                 }
             }
@@ -239,7 +239,7 @@ public class LifeEssence extends AbilityEssenceItem {
                 if (age < 3) {
                     BlockState newState = state.setValue(SweetBerryBushBlock.AGE, age + 1);
                     newState = GeneralUtils.copyNonAgeProperties(state, newState);
-                    level.setBlock(blockPos, newState, 3);
+                    level.setBlock(blockPos, newState, Block.UPDATE_ALL);
                     grewBlock = true;
                 }
             }
@@ -256,7 +256,7 @@ public class LifeEssence extends AbilityEssenceItem {
                     if (agePropertyMaxAge.isPresent() && !agePropertyMaxAge.get().equals(state.getValue(blockCurrentAge.get()))) {
                         BlockState newState = state.setValue(blockCurrentAge.get(), (state.getValue(blockCurrentAge.get())) + 1);
                         newState = GeneralUtils.copyNonAgeProperties(state, newState);
-                        level.setBlock(blockPos, newState, 3);
+                        level.setBlock(blockPos, newState, Block.UPDATE_ALL);
                         grewBlock = true;
                     }
                     else if (state.is(BzTags.LIFE_THREE_HIGH_PILLAR_PLANT)) {
@@ -293,7 +293,7 @@ public class LifeEssence extends AbilityEssenceItem {
         }
 
         if (currentHeight < 3 && level.getBlockState(blockPos.above(aboveOffset)).isAir()) {
-            level.setBlock(blockPos.above(aboveOffset), state.getBlock().defaultBlockState(), 3);
+            level.setBlock(blockPos.above(aboveOffset), state.getBlock().defaultBlockState(), Block.UPDATE_ALL);
             return true;
         }
         return false;

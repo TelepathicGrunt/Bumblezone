@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -68,7 +69,7 @@ public class HoneyCrystalFeature extends Feature<HoneyCrystalFeatureConfig> {
                             return false; // facing side chunk. cancel spawn
                         }
                         blockpos$Mutable.move(directionProp); // move back
-                        context.level().setBlock(blockpos$Mutable, result, 3);
+                        context.level().setBlock(blockpos$Mutable, result, Block.UPDATE_ALL);
                         return true; //crystal was placed
                     }
                 }

@@ -21,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -57,7 +58,7 @@ public class HoneyCocoonBlockEntity extends BzRandomizableContainerBlockEntity {
         if (level instanceof ServerLevel serverLevel) {
             boolean lootrActive = ModChecker.lootrPresent && BzModCompatibilityConfigs.allowLootrCompat;
             if (honeyCocoonBlockEntity.getLootTable() != null && blockState.getValue(HoneyCocoon.IS_LOOT_CONTAINER) != lootrActive) {
-                serverLevel.setBlock(blockPos, blockState.setValue(HoneyCocoon.IS_LOOT_CONTAINER, lootrActive), 2);
+                serverLevel.setBlock(blockPos, blockState.setValue(HoneyCocoon.IS_LOOT_CONTAINER, lootrActive), Block.UPDATE_CLIENTS);
             }
         }
     }

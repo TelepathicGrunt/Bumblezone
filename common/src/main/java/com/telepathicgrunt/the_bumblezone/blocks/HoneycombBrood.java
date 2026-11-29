@@ -115,7 +115,7 @@ public class HoneycombBrood extends ProperFacingBlock {
                 spawnBroodMob(serverLevel, random, blockState, position, stage);
             }
 
-            level.setBlock(position, BzBlocks.EMPTY_HONEYCOMB_BROOD.get().defaultBlockState().setValue(BlockStateProperties.FACING, blockState.getValue(BlockStateProperties.FACING)), 3); // removed honey from this block
+            level.setBlock(position, BzBlocks.EMPTY_HONEYCOMB_BROOD.get().defaultBlockState().setValue(BlockStateProperties.FACING, blockState.getValue(BlockStateProperties.FACING)), Block.UPDATE_ALL); // removed honey from this block
 
             if ((level.dimension().equals(BzDimension.BZ_WORLD_KEY) ||
                     BzBeeAggressionConfigs.allowWrathOfTheHiveOutsideBumblezone) &&
@@ -276,7 +276,7 @@ public class HoneycombBrood extends ProperFacingBlock {
             if ((nearbyEntities != null && !nearbyEntities.isEmpty()) ||
                 (level.dimension().equals(BzDimension.BZ_WORLD_KEY) ? random.nextInt(10) == 0 : random.nextInt(22) == 0))
             {
-                level.setBlock(position, state.setValue(STAGE, stage + 1), 2);
+                level.setBlock(position, state.setValue(STAGE, stage + 1), Block.UPDATE_CLIENTS);
             }
         }
         else if(BzGeneralConfigs.broodBlocksBeeSpawnCapacity != 0) {

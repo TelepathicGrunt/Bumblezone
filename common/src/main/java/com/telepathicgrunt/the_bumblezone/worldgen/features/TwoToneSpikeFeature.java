@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -127,7 +128,7 @@ public class TwoToneSpikeFeature extends Feature<TwoToneSpikeFeatureConfig> {
                             else {
                                 newState = attachedState;
                             }
-                            level.setBlock(blockpos$Mutable, newState, 3);
+                            level.setBlock(blockpos$Mutable, newState, Block.UPDATE_ALL);
                         }
                     }
                 }

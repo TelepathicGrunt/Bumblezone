@@ -79,7 +79,7 @@ public class RedstoneHoneyWeb extends HoneyWeb {
         shape = shape.move(blockPos.getX(), blockPos.getY(), blockPos.getZ());
         if (Shapes.joinIsNotEmpty(shape, Shapes.create(entity.getBoundingBox()), BooleanOp.AND)) {
             if (blockState.is(this) && blockState.getValue(POWER) != 15) {
-                level.setBlock(blockPos, blockState.setValue(POWER, 15), 3);
+                level.setBlock(blockPos, blockState.setValue(POWER, 15), Block.UPDATE_ALL);
                 level.scheduleTick(new BlockPos(blockPos), this, 10);
 
                 if(entity instanceof ServerPlayer serverPlayer) {
@@ -104,7 +104,7 @@ public class RedstoneHoneyWeb extends HoneyWeb {
             }
 
             if(noEntitiesInbounds) {
-                serverLevel.setBlock(blockPos, blockState.setValue(POWER, 0), 3);
+                serverLevel.setBlock(blockPos, blockState.setValue(POWER, 0), Block.UPDATE_ALL);
             }
             else {
                 serverLevel.scheduleTick(new BlockPos(blockPos), this, 10);
@@ -153,7 +153,7 @@ public class RedstoneHoneyWeb extends HoneyWeb {
         int currentPower = this.calculateTargetStrength(level, blockState, blockPos);
         if (blockState.getValue(POWER) != currentPower) {
             if (level.getBlockState(blockPos) == blockState) {
-                if (level.setBlock(blockPos, blockState.setValue(POWER, currentPower), 3)) {
+                if (level.setBlock(blockPos, blockState.setValue(POWER, currentPower), Block.UPDATE_ALL)) {
                     for (Direction direction : Direction.values()) {
                         level.updateNeighborsAt(blockPos.relative(direction), this);
                     }

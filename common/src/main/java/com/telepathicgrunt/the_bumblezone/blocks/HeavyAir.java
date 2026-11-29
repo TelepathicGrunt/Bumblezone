@@ -185,7 +185,7 @@ public class HeavyAir extends Block {
             blockState.getDrops(builder).forEach(itemStack -> biConsumer.accept(itemStack, blockPos));
         }
 
-        level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 
         if (level instanceof ServerLevel serverLevel) {
             block.wasExploded(serverLevel, blockPos, explosion);

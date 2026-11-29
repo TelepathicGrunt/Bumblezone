@@ -64,7 +64,7 @@ public class PorousHoneycomb extends Block {
             state.is(BzBlocks.POROUS_HONEYCOMB.get()))
         {
             ((BeeEntityInvoker) entity).bumblezone$callSetHasNectar(false);
-            level.setBlock(blockPos, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), 3);
+            level.setBlock(blockPos, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), Block.UPDATE_ALL);
 
             Vec3 centerOfBee = beeEntity.getBoundingBox().getCenter();
             PileOfPollen.spawnParticlesServer(
@@ -87,7 +87,7 @@ public class PorousHoneycomb extends Block {
          * Player is adding honey to this block if it is not filled with honey
          */
         if (itemStack.getItem() == Items.HONEY_BOTTLE) {
-            level.setBlock(position, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), 3); // added honey to this block
+            level.setBlock(position, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), Block.UPDATE_ALL); // added honey to this block
             level.playSound(playerEntity, playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 1.0F, 1.0F);
 
             GeneralUtils.givePlayerItem(playerEntity, playerHand, ItemStack.EMPTY, true, true);
@@ -97,7 +97,7 @@ public class PorousHoneycomb extends Block {
 
         else if (itemStack.is(BzTags.HONEY_BUCKETS)) {
             // added honey to this block and neighboring blocks
-            level.setBlock(position, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), 3);
+            level.setBlock(position, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), Block.UPDATE_ALL);
 
             // Clientside shuffle wont match server so let server fill neighbors and autosync to client.
             if(!level.isClientSide()) {
@@ -107,7 +107,7 @@ public class PorousHoneycomb extends Block {
                 for(Direction direction : shuffledDirections) {
                     BlockState sideState = level.getBlockState(position.relative(direction));
                     if(sideState.is(BzBlocks.POROUS_HONEYCOMB.get())) {
-                        level.setBlock(position.relative(direction), BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), 3);
+                        level.setBlock(position.relative(direction), BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), Block.UPDATE_ALL);
                         filledNeighbors++;
                     }
 

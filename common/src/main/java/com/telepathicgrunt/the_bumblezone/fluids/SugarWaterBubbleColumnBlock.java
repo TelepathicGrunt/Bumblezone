@@ -106,7 +106,7 @@ public class SugarWaterBubbleColumnBlock extends BubbleColumnBlock {
     public static void updateColumn(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, BlockState blockState2) {
         if (canExistIn(blockState)) {
             BlockState sugarWaterColumnState = getColumnState(blockState2);
-            levelAccessor.setBlock(blockPos, sugarWaterColumnState, 2);
+            levelAccessor.setBlock(blockPos, sugarWaterColumnState, Block.UPDATE_CLIENTS);
             BlockPos.MutableBlockPos mutableBlockPos = blockPos.mutable().move(Direction.UP);
             boolean isBubblePlacing = sugarWaterColumnState.is(BzFluids.SUGAR_WATER_BUBBLE_COLUMN_BLOCK.get());
 
@@ -114,11 +114,11 @@ public class SugarWaterBubbleColumnBlock extends BubbleColumnBlock {
             boolean isVanilla = (currentState.is(Blocks.WATER) && currentState.getFluidState().isSource()) || currentState.is(Blocks.BUBBLE_COLUMN);
             while(canExistIn(currentState) || isVanilla) {
                 if (isVanilla) {
-                    if (!levelAccessor.setBlock(mutableBlockPos, !isBubblePlacing ? Blocks.WATER.defaultBlockState() : Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(DRAG_DOWN, sugarWaterColumnState.getValue(DRAG_DOWN)), 2)) {
+                    if (!levelAccessor.setBlock(mutableBlockPos, !isBubblePlacing ? Blocks.WATER.defaultBlockState() : Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(DRAG_DOWN, sugarWaterColumnState.getValue(DRAG_DOWN)), Block.UPDATE_CLIENTS)) {
                         return;
                     }
                 }
-                else if (!levelAccessor.setBlock(mutableBlockPos, sugarWaterColumnState, 2)) {
+                else if (!levelAccessor.setBlock(mutableBlockPos, sugarWaterColumnState, Block.UPDATE_CLIENTS)) {
                     return;
                 }
 

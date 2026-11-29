@@ -60,7 +60,7 @@ public interface SuperCandle {
             BlockState candleWick = wickBlock.defaultBlockState()
                     .setValue(BlockStateProperties.LIT, lit)
                     .setValue(BlockStateProperties.WATERLOGGED, wickWaterlogged);
-            levelAccessor.setBlock(wickPosition, candleWick, 3);
+            levelAccessor.setBlock(wickPosition, candleWick, Block.UPDATE_ALL);
 
             if (wickWaterlogged) {
                 BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
@@ -68,7 +68,7 @@ public interface SuperCandle {
                 for (int i = 0; i < chunkAccess.getMaxY() - mutableBlockPos.getY(); i++) {
                     BlockState currentState = chunkAccess.getBlockState(mutableBlockPos);
                     if (currentState.getBlock() instanceof SuperCandle) {
-                        levelAccessor.setBlock(mutableBlockPos, currentState.setValue(BlockStateProperties.WATERLOGGED, true), 3);
+                        levelAccessor.setBlock(mutableBlockPos, currentState.setValue(BlockStateProperties.WATERLOGGED, true), Block.UPDATE_ALL);
                     }
                     else {
                         break;

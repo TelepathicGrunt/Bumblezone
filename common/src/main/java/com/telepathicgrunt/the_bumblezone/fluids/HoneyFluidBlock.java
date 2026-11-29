@@ -110,16 +110,16 @@ public class HoneyFluidBlock extends LiquidBlock implements FluidGetter {
                 }
 
                 if (direction == Direction.UP) {
-                    level.setBlock(pos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), 3);
+                    level.setBlock(pos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), Block.UPDATE_ALL);
                     return false;
                 }
 
                 BlockState sideState = level.getBlockState(sidePos);
                 if (sideState.getBlock() instanceof LiquidBlock || (!sideState.getFluidState().isEmpty() && sideState.getCollisionShape(level, sidePos).isEmpty()) || sideState.canBeReplaced()) {
-                    level.setBlock(sidePos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), 3);
+                    level.setBlock(sidePos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), Block.UPDATE_ALL);
                 }
                 else if (!currentFluid.isSource()) {
-                    level.setBlock(pos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), 3);
+                    level.setBlock(pos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), Block.UPDATE_ALL);
                     return false;
                 }
             }
@@ -187,7 +187,7 @@ public class HoneyFluidBlock extends LiquidBlock implements FluidGetter {
                 BlockState currentState = world.getBlockState(position);
                 if (currentState.is(BzFluids.HONEY_FLUID_BLOCK.get())) {
                     int originalLevel = currentState.getFluidState().isSource() ? 8 : currentState.getValue(HoneyFluidBlock.LEVEL);
-                    world.setBlock(position, currentState.setValue(HoneyFluidBlock.LEVEL, Math.max(originalLevel - (int) Math.ceil(diff), 1)), 3);
+                    world.setBlock(position, currentState.setValue(HoneyFluidBlock.LEVEL, Math.max(originalLevel - (int) Math.ceil(diff), 1)), Block.UPDATE_ALL);
                 }
             }
         }

@@ -329,7 +329,7 @@ public class HoneyCocoon extends BaseEntityBlock implements SimpleWaterloggedBlo
     public boolean placeLiquid(LevelAccessor world, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
         if (!blockState.getValue(WATERLOGGED) && fluidState.is(BzTags.CONVERTIBLE_TO_SUGAR_WATER) && fluidState.isSource()) {
             if (!world.isClientSide()) {
-                world.setBlock(blockPos, blockState.setValue(WATERLOGGED, true), 3);
+                world.setBlock(blockPos, blockState.setValue(WATERLOGGED, true), Block.UPDATE_ALL);
                 world.scheduleTick(blockPos, BzFluids.SUGAR_WATER_FLUID.get(), BzFluids.SUGAR_WATER_FLUID.get().getTickDelay(world));
             }
             return true;
@@ -342,7 +342,7 @@ public class HoneyCocoon extends BaseEntityBlock implements SimpleWaterloggedBlo
     @Override
     public ItemStack pickupBlock(@Nullable LivingEntity livingEntity, LevelAccessor world, BlockPos blockPos, BlockState blockState) {
         if (blockState.getValue(WATERLOGGED)) {
-            world.setBlock(blockPos, blockState.setValue(WATERLOGGED, false), 3);
+            world.setBlock(blockPos, blockState.setValue(WATERLOGGED, false), Block.UPDATE_ALL);
             return new ItemStack(BzItems.SUGAR_WATER_BUCKET.get());
         }
         else {

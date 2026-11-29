@@ -111,13 +111,13 @@ public abstract class SugarWaterFluid extends BzFluid {
                                 mutablePos.move(Direction.UP);
                                 BlockState newTopSugarCaneLikeBlock = topSugarCaneLikeBlock.setValue(blockCurrentAge.get(), 0);
                                 newTopSugarCaneLikeBlock = GeneralUtils.copyNonAgeProperties(topSugarCaneLikeBlock, newTopSugarCaneLikeBlock);
-                                serverLevel.setBlock(mutablePos, newTopSugarCaneLikeBlock, 3);
+                                serverLevel.setBlock(mutablePos, newTopSugarCaneLikeBlock, Block.UPDATE_ALL);
                             }
                             // Age up the block instead of growing
                             else {
                                 BlockState newTopSugarCaneLikeBlock = topSugarCaneLikeBlock.setValue(blockCurrentAge.get(), (topSugarCaneLikeBlock.getValue(blockCurrentAge.get())) + 1);
                                 newTopSugarCaneLikeBlock = GeneralUtils.copyNonAgeProperties(topSugarCaneLikeBlock, newTopSugarCaneLikeBlock);
-                                serverLevel.setBlock(mutablePos, newTopSugarCaneLikeBlock, 3);
+                                serverLevel.setBlock(mutablePos, newTopSugarCaneLikeBlock, Block.UPDATE_ALL);
                             }
                         }
                     }
@@ -130,7 +130,7 @@ public abstract class SugarWaterFluid extends BzFluid {
                         if (agePropertyMaxAge.isPresent() && !agePropertyMaxAge.get().equals(sideCropState.getValue(blockCurrentAge.get()))) {
                             BlockState newSideCropState = sideCropState.setValue(blockCurrentAge.get(), (sideCropState.getValue(blockCurrentAge.get())) + 1);
                             newSideCropState = GeneralUtils.copyNonAgeProperties(sideCropState, newSideCropState);
-                            serverLevel.setBlock(mutablePos, newSideCropState, 3);
+                            serverLevel.setBlock(mutablePos, newSideCropState, Block.UPDATE_ALL);
                         }
                     }
                 }
@@ -227,7 +227,7 @@ public abstract class SugarWaterFluid extends BzFluid {
             if (!blockState.isAir()) {
                 this.beforeDestroyingBlock(levelAccessor, blockPos, blockState);
             }
-            levelAccessor.setBlock(blockPos, fluidState.createLegacyBlock(), 3);
+            levelAccessor.setBlock(blockPos, fluidState.createLegacyBlock(), Block.UPDATE_ALL);
         }
     }
 

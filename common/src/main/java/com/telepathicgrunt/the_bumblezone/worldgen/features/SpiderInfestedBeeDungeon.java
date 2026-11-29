@@ -35,7 +35,7 @@ public class SpiderInfestedBeeDungeon extends NbtFeature<NbtFeatureConfig> {
                             blockpos$Mutable.set(context.origin()).move(x, y, z);
                             Block currentBlock = context.level().getBlockState(blockpos$Mutable).getBlock();
                             if(currentBlock == Blocks.CAVE_AIR) {
-                                context.level().setBlock(blockpos$Mutable, Blocks.COBWEB.defaultBlockState(), 3);
+                                context.level().setBlock(blockpos$Mutable, Blocks.COBWEB.defaultBlockState(), Block.UPDATE_ALL);
                             }
                         }
                     }

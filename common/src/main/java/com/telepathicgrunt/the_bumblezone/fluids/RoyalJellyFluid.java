@@ -127,7 +127,7 @@ public abstract class RoyalJellyFluid extends BzFluid {
             int spreadDelay = this.getSpreadDelay(serverLevel, blockPos, fluidState, newFluidState);
             if (newFluidState.isEmpty()) {
                 fluidState = newFluidState;
-                serverLevel.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 3);
+                serverLevel.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             }
             else if (!newFluidState.equals(fluidState)) {
                 if(fluidState.getValue(BOTTOM_LEVEL) != 0 && (newFluidState.isSource() || newFluidState.getValue(BOTTOM_LEVEL) == 0))
@@ -135,7 +135,7 @@ public abstract class RoyalJellyFluid extends BzFluid {
 
                 fluidState = newFluidState;
                 BlockState blockstate = newFluidState.createLegacyBlock();
-                serverLevel.setBlock(blockPos, blockstate, 2);
+                serverLevel.setBlock(blockPos, blockstate, Block.UPDATE_CLIENTS);
                 serverLevel.scheduleTick(blockPos, newFluidState.getType(), adjustedFlowSpeed(spreadDelay, serverLevel, blockPos));
                 serverLevel.updateNeighborsAt(blockPos, blockstate.getBlock());
             }
@@ -195,7 +195,7 @@ public abstract class RoyalJellyFluid extends BzFluid {
         if (!blockState.isAir()) {
             this.beforeDestroyingBlock(world, blockPos, blockState);
         }
-        world.setBlock(blockPos, fluidState.createLegacyBlock(), 3);
+        world.setBlock(blockPos, fluidState.createLegacyBlock(), Block.UPDATE_ALL);
     }
 
     private static boolean canHoldSpecificFluid(BlockGetter level, BlockPos pos, BlockState state, Fluid newFluid) {

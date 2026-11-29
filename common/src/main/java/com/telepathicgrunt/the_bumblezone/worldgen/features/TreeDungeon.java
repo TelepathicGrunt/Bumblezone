@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -37,8 +38,8 @@ public class TreeDungeon extends NbtFeature<TreeDungeonFeatureConfig> {
             WorldGenLevel level = context.level();
             BlockPos center = context.origin().above(context.config().structureYOffset + 3);
 
-            level.setBlock(center, Blocks.CAVE_AIR.defaultBlockState(), 3);
-            level.setBlock(center.above(), Blocks.CAVE_AIR.defaultBlockState(), 3);
+            level.setBlock(center, Blocks.CAVE_AIR.defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(center.above(), Blocks.CAVE_AIR.defaultBlockState(), Block.UPDATE_ALL);
 
             Optional<ConfiguredFeature<?, ?>> configuredFeature = level.registryAccess()
                     .lookupOrThrow(Registries.CONFIGURED_FEATURE)

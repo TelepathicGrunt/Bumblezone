@@ -161,11 +161,11 @@ public class SuperCandleWick extends Block implements SimpleWaterloggedBlock, Bl
                     extinguish(null, blockstate, level, pos);
                 }
                 else {
-                    level.setBlock(pos, blockstate, 3);
+                    level.setBlock(pos, blockstate, Block.UPDATE_ALL);
                 }
             }
             else {
-                level.setBlock(pos, fluidState.createLegacyBlock(), 3);
+                level.setBlock(pos, fluidState.createLegacyBlock(), Block.UPDATE_ALL);
             }
             level.scheduleTick(pos, fluidState.getType(), fluidState.getType().getTickDelay(level));
             return true;

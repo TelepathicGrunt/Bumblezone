@@ -291,7 +291,7 @@ public class HoneyWeb extends Block {
                 }
 
                 if (changedState) {
-                    level.setBlock(sidePos, neighboringBlockstate, 3);
+                    level.setBlock(sidePos, neighboringBlockstate, Block.UPDATE_ALL);
                 }
             }
         }

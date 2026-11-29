@@ -96,7 +96,7 @@ public class InfinityBarrier extends BaseEntityBlock implements BlockExtension {
 
     @Override
     public void destroy(LevelAccessor level, BlockPos blockPos, BlockState blockState) {
-        level.setBlock(blockPos, BzBlocks.INFINITY_BARRIER.get().defaultBlockState(), 3);
+        level.setBlock(blockPos, BzBlocks.INFINITY_BARRIER.get().defaultBlockState(), Block.UPDATE_ALL);
         BlockEntity blockEntity2 = level.getBlockEntity(blockPos);
         if (blockEntity2 instanceof InfinityBarrierBlockEntity infinityBarrierBlockEntity) {
             infinityBarrierBlockEntity.setPrimaryColor(0x3D3D3D);

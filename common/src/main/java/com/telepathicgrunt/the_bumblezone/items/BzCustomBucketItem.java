@@ -168,7 +168,7 @@ public class BzCustomBucketItem extends BzBucketItem {
                         }
                     }
                     else if (this.fluid.is(BzTags.HONEY_FLUID)) {
-                        level.setBlock(pos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), 3);
+                        level.setBlock(pos, BzBlocks.GLISTERING_HONEY_CRYSTAL.get().defaultBlockState(), Block.UPDATE_ALL);
                     }
                 }
 

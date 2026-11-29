@@ -20,6 +20,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -77,7 +78,7 @@ public class ThronePillarBehavior {
                 PlatformService.INSTANCE.finalizeSpawn(newBeeQueen, level, null, EntitySpawnReason.STRUCTURE);
                 level.addFreshEntity(newBeeQueen);
 
-                level.setBlock(queenPos.above(17), BzFluids.ROYAL_JELLY_FLUID_BLOCK.get().defaultBlockState(), 3);
+                level.setBlock(queenPos.above(17), BzFluids.ROYAL_JELLY_FLUID_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL);
             }
 
             throneCompasses.forEach(compass -> {

@@ -400,10 +400,10 @@ public class EssenceBlockBlue extends EssenceBlock {
                             for (int z = -1; z <= 1; z++) {
                                 mutableBlockPos.move(Direction.SOUTH, z);
                                 if (y == -2) {
-                                    serverLevel.setBlock(mutableBlockPos, Blocks.WATER.defaultBlockState(), 2);
+                                    serverLevel.setBlock(mutableBlockPos, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
                                 }
                                 else {
-                                    serverLevel.setBlock(mutableBlockPos, BzBlocks.DENSE_BUBBLE_BLOCK.get().defaultBlockState(), 2);
+                                    serverLevel.setBlock(mutableBlockPos, BzBlocks.DENSE_BUBBLE_BLOCK.get().defaultBlockState(), Block.UPDATE_CLIENTS);
                                 }
                                 mutableBlockPos.move(Direction.SOUTH, -z);
                             }

@@ -266,7 +266,7 @@ public class CrystallineFlower extends BaseEntityBlock {
         if (canSurvive(blockstate, level, pos)) {
             boolean flowerSpot = isFlowerSpot(level, pos);
             if (flowerSpot != blockstate.getValue(FLOWER)) {
-                level.setBlock(pos, blockstate.setValue(FLOWER, flowerSpot), 3);
+                level.setBlock(pos, blockstate.setValue(FLOWER, flowerSpot), Block.UPDATE_ALL);
             }
         }
         else {

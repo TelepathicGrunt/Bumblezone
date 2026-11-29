@@ -27,6 +27,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -101,7 +102,7 @@ public class SentryWatcherSpawnEgg extends Item {
                     EntityType<?> entityType = this.getType(itemStack);
                     spawnerBlockEntity.setEntityId(entityType, level.getRandom());
                     blockEntity.setChanged();
-                    level.sendBlockUpdated(blockPos, blockState, blockState, 3);
+                    level.sendBlockUpdated(blockPos, blockState, blockState, Block.UPDATE_ALL);
                     level.gameEvent(useOnContext.getPlayer(), GameEvent.BLOCK_CHANGE, blockPos);
                     itemStack.shrink(1);
                     return InteractionResult.CONSUME;

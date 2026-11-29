@@ -127,7 +127,7 @@ public class PillarProcessor extends StructureProcessor {
                 if(newPillarState2 != null) {
                     BlockState newState = newPillarState2.state().rotate(settings.getRotation());
                     if (isNotInWorldgen) {
-                        ((ServerLevel)levelReader).setBlock(currentPos, newState, 3);
+                        ((ServerLevel)levelReader).setBlock(currentPos, newState, Block.UPDATE_ALL);
                     }
                     else {
                         if (isVertical) {

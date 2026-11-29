@@ -316,7 +316,7 @@ public class StickyHoneyResidue extends Block {
     public void tick(BlockState blockstate, ServerLevel world, BlockPos currentPos, RandomSource random) {
         super.tick(blockstate, world, currentPos, random);
         BlockState newBlockstate = this.setAttachments(blockstate, world, currentPos);
-        world.setBlock(currentPos, newBlockstate, 3);
+        world.setBlock(currentPos, newBlockstate, Block.UPDATE_ALL);
     }
 
     /**

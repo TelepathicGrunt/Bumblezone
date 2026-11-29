@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -51,7 +52,7 @@ public class AncientWaxStairs extends StairBlock implements AncientWaxBase {
     public InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos position, Player playerEntity, InteractionHand playerHand, BlockHitResult raytraceResult) {
         BlockState swappedState = trySwap(itemStack, blockState, level, position, playerEntity, playerHand);
         if (swappedState != null) {
-            level.setBlock(position, swappedState, 3);
+            level.setBlock(position, swappedState, Block.UPDATE_ALL);
             return InteractionResult.SUCCESS;
         }
         return super.useItemOn(itemStack, blockState, level, position, playerEntity, playerHand, raytraceResult);

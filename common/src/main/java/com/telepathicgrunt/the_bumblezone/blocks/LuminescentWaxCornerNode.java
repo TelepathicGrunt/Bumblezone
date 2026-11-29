@@ -48,7 +48,7 @@ public class LuminescentWaxCornerNode extends RotationFacingBlock implements Lum
     public InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos position, Player playerEntity, InteractionHand playerHand, BlockHitResult raytraceResult) {
         BlockState rotatedState = tryRotate(itemStack, blockState, level, position, playerEntity, playerHand);
         if (rotatedState != null) {
-            level.setBlock(position, rotatedState, 3);
+            level.setBlock(position, rotatedState, Block.UPDATE_ALL);
             return InteractionResult.SUCCESS;
         }
 

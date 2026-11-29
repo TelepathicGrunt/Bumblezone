@@ -380,7 +380,7 @@ public class EssenceBlockEntity extends BlockEntity {
             }
 
             if (!essenceBlockEntity.getPlayerInArena().isEmpty() && won && !BzGeneralConfigs.repeatableEssenceEvents) {
-                serverLevel.setBlock(blockPos, BzBlocks.HEAVY_AIR.get().defaultBlockState(), 3);
+                serverLevel.setBlock(blockPos, BzBlocks.HEAVY_AIR.get().defaultBlockState(), Block.UPDATE_ALL);
             }
             else {
                 essenceBlockEntity.setBeaten(true);

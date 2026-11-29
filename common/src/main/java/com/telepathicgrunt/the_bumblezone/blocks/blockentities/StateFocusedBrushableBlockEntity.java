@@ -52,6 +52,6 @@ public class StateFocusedBrushableBlockEntity extends BrushableBlockEntity {
         else {
             finalState = Blocks.AIR.defaultBlockState();
         }
-        this.level.setBlock(this.worldPosition, finalState, 3);
+        this.level.setBlock(this.worldPosition, finalState, Block.UPDATE_ALL);
     }
 }
