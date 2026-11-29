@@ -1,5 +1,9 @@
 ### **(V.7.20.1 Changes) (1.21.1 Minecraft)**
 
+#### Misc:
+(Fabric): Fixed crash at startup. Idk why it started happening, suspect Fabric Mixin update changed to be more strict about targeting missing classes?
+ Requires v1.10.0 or newer Midnightlib now
+
 #### Entities:
 Cosmic Crystals Entity respawning after an instant-kill attack now tries to reposition itself better right away (The boss of White Sempiternal Sanctums)
 
