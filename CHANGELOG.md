@@ -1,4 +1,4 @@
-### **(V.7.20.1 Changes) (1.21.1 Minecraft)**
+### **(V.7.20.1 Changes) (1.20.1 Minecraft)**
 
 #### Entities:
 Cosmic Crystals Entity respawning after an instant-kill attack now tries to reposition itself better right away (The boss of White Sempiternal Sanctums)
