@@ -7,6 +7,9 @@ Cosmic Crystals Entity respawning after an instant-kill attack now tries to repo
 Make Cosmic Crystal Entity immune to Apotheosis's Execute Affix entirely.
  A new damage type tag `the_bumblezone:cosmic_crystal_direct_die_call_immune` was added for people to add more modded damage type to if the mod calls `die` on the boss directly.
 
+#### Configs:
+(Fabric): Fixed missing translation for variantBeeAfterWorldgenSpawnRate config
+
 
 ### **(V.7.20.0 Changes) (1.20.1 Minecraft)**
 
