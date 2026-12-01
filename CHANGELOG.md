@@ -1,3 +1,9 @@
+### **(V.7.20.2 Changes) (1.21.1 Minecraft)**
+
+#### Loot:
+Fixed various Bumblezone structure loot so that they only apply `minecraft:on_random_loot` tagged enchantments onto armor piece instead of any enchantment
+
+
 ### **(V.7.20.1 Changes) (1.21.1 Minecraft)**
 
 #### Misc:
