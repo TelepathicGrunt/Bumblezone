@@ -1,5 +1,8 @@
 ### **(V.7.19.9 Changes) (26.1.2 Minecraft)**
 
+#### Loot:
+Fixed various Bumblezone structure loot so that they only apply `minecraft:on_random_loot` tagged enchantments onto armor piece instead of any enchantment
+
 #### Configs:
 (Fabric): Fixed missing translation for variantBeeAfterWorldgenSpawnRate config
 
