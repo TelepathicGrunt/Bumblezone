@@ -279,7 +279,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",
@@ -309,7 +309,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",
@@ -339,7 +339,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",
@@ -369,7 +369,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",
@@ -402,7 +402,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",
@@ -419,7 +419,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",
@@ -436,7 +436,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",
@@ -453,7 +453,7 @@
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
+              "options": "#the_bumblezone:structures/on_random_armor_loot"
             },
             {
               "function": "minecraft:set_components",

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:on_random_loot",
+    "the_bumblezone:curative",
+    "the_bumblezone:hive_lifeline"
+  ]
+}

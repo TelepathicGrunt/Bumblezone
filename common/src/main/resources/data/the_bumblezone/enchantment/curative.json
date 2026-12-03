@@ -1,0 +1,30 @@
+{
+  "description": {
+    "translate": "enchantment.the_bumblezone.curative"
+  },
+  "supported_items": "#the_bumblezone:enchantable/curative",
+  "slots": [
+    "armor"
+  ],
+  "weight": 3,
+  "max_level": 5,
+  "anvil_cost": 2,
+  "max_cost": {
+    "base": 40,
+    "per_level_above_first": 28
+  },
+  "min_cost": {
+    "base": 30,
+    "per_level_above_first": 28
+  },
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "the_bumblezone:curative",
+          "curable_effect_tag": "the_bumblezone:enchantments/curative_cures"
+        }
+      }
+    ]
+  }
+}

@@ -196,6 +196,7 @@ public class Bumblezone {
         BzLootFunctionTypes.LOOT_ITEM_FUNCTION_TYPE.init();
         BzLootConditionTypes.LOOT_ITEM_CONDITION_TYPE.init();
         BzEnchantments.ENCHANTMENT_EFFECT_COMPONENT_TYPE.init();
+        BzEnchantments.ENCHANTMENT_ENTITY_EFFECT_TYPE.init();
         BzStructurePlacementType.STRUCTURE_PLACEMENT_TYPE.init();
     }
 

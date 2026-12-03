@@ -598,6 +598,10 @@
   "enchantment.the_bumblezone.hive_lifeline.desc": "Any attack damage to player will be transferred to a nearby bee instead! The enchanted armor item gets put on a short cooldown on damage transfer.",
   "enchantment_lore.the_bumblezone:hive_lifeline.description": "Any attack damage to player will be transferred to a nearby bee instead! The enchanted armor item gets put on a short cooldown on damage transfer.",
   "enchantment_lore_forge.the_bumblezone:hive_lifeline.description": "Any attack damage to player will be transferred to a nearby bee instead! The enchanted armor item gets put on a short cooldown on damage transfer.",
+  "enchantment.the_bumblezone.curative": "Curative",
+  "enchantment.the_bumblezone.curative.desc": "Makes Nausea, Poison, and Paralyzed effects wear off faster! Higher level wears them off faster.",
+  "enchantment_lore.the_bumblezone:curative.description": "Makes Nausea, Poison, and Paralyzed effects wear off faster! Higher level wears them off faster.",
+  "enchantment_lore_forge.the_bumblezone:curative.description": "Makes Nausea, Poison, and Paralyzed effects wear off faster! Higher level wears them off faster.",
 
   "biome.the_bumblezone.sugar_water_floor": "Sugar Water Floor",
   "biome.the_bumblezone.hive_wall": "Hive Wall",

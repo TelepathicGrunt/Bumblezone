@@ -22,4 +22,7 @@ public interface LivingEntityAccessor {
 
     @Invoker("hurtArmor")
     void bumblezone$callHurtArmor(DamageSource damageSource, float f);
+
+    @Invoker("updateEffectVisibility")
+    void bumblezone$updateEffectVisibility();
 }

@@ -1,32 +1,18 @@
-### **(V.7.19.11 Changes) (26.1.2 Minecraft)**
+### **(V.7.20.0 Changes) (26.1.2 Minecraft)**
 
-#### Items:
-Adjusted Bumblezone armor a tiny bit to avoid z-fighting
+#### Enchantments:
+Added Curative armor treasure enchantment that will make Poison, Nausea, and Paralyzed effect wear off faster. 
+ Higher level makes the effects wear off faster. Rarely spawns on armor in Bumblezone's loot tables.
+ Shows up in Crystalline Flower but not Enchantment Tables. 
+ The effects it wears down is controlled by `the_bumblezone:enchantments/curative_cures` mob effect tag.
 
-#### Mod Compat:
-(NeoForge): Curios Head slot now shows up automatically with Bumblezone on.
+Hive Lifeline now shows up very rarely on Bumblezone armor in Bumblezone structure's loot tables.
 
-(NeoForge): Fixed Flower Headwear not rendering when in Curios Head slot.
+The above two enchantments showing up in Bumblezone loot tables is controlled by these enchantment tags:
+ `the_bumblezone:structures/on_random_armor_loot`
+ `the_bumblezone:structures/on_random_armor_loot_rare`
 
-
-### **(V.7.19.10 Changes) (26.1.2 Minecraft)**
-
-#### Biomes:
-Fixed Floral Meadows missing Carvable Wax roads
-
-#### Items:
-Added new models and textures so Bumblezone armors appear correctly on baby mobs
-
-#### Worldgen:
-Switched to using OpenSimplex2 instead of OpenSimplex2F for various worldgen stuff in Bumblezone for a tiny bit more speed.
-
-Caves adjusted to carve more and thus be more likely to be interconnected rather than broken up. Also uses OpenSimplex2CachedColumnNoise for much faster noise generation.
-
-OpenSimplex2CachedColumnNoise and OpenSimplex2 were made by K.jpg so special thanks to them!
-
-Pollinated Caves now place Sugar Water under dimension sea level
-
-#### Mod Compat:
-(Fabric): Fixed crash with Twilight Forest Chain Block item projectile
-
-Fixed memory leak with worldgen compat with Productive Bees
+#### Blocks:
+Crystalline Flower now has `the_bumblezone:crystalline_flower/weakly_allowed_enchantments` enchantment tag for making enchantments
+ show up but not at max enchantment level. Specifically added for Curative enchantment because it is not in `minecraft:on_random_loot` tag nor in `minecraft:in_enchanting_table` tag 
+ and I didn't want Curative to show up at level 5 in flower (shows up as level 1 now).

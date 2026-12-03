@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:nausea",
+    "minecraft:poison",
+    "the_bumblezone:paralyzed"
+  ]
+}
