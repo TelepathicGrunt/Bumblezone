@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "the_bumblezone:thrown_sticky_grabby",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "the_bumblezone:item/sticky_grabby/sticky_grabby_thrown"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "the_bumblezone:item/sticky_grabby/sticky_grabby_unthrown"
+    }
+  }
+}

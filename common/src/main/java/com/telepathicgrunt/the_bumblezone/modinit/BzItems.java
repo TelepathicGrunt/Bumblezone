@@ -32,6 +32,7 @@ import com.telepathicgrunt.the_bumblezone.items.PollenPuff;
 import com.telepathicgrunt.the_bumblezone.items.PotionCandleBlockItem;
 import com.telepathicgrunt.the_bumblezone.items.RoyalJellyBottle;
 import com.telepathicgrunt.the_bumblezone.items.SentryWatcherSpawnEgg;
+import com.telepathicgrunt.the_bumblezone.items.StickyGrabby;
 import com.telepathicgrunt.the_bumblezone.items.StingerSpearItem;
 import com.telepathicgrunt.the_bumblezone.items.StinglessBeeHelmet;
 import com.telepathicgrunt.the_bumblezone.items.SugarWaterBottle;
@@ -172,6 +173,7 @@ public class BzItems {
     public static final RegistryEntry<Item> STINGER_SPEAR = register("stinger_spear", StingerSpearItem::new);
     public static final RegistryEntry<Item> BEE_CANNON = register("bee_cannon", BeeCannon::new);
     public static final RegistryEntry<Item> CRYSTAL_CANNON = register("crystal_cannon", CrystalCannon::new);
+    public static final RegistryEntry<Item> STICKY_GRABBY = register("sticky_grabby", StickyGrabby::new);
     public static final RegistryEntry<Item> HONEY_CRYSTAL_SHIELD = register("honey_crystal_shield", HoneyCrystalShield::new);
     public static final RegistryEntry<Item> FLOWER_HEADWEAR = register("flower_headwear", FlowerHeadwearHelmet::new);
     public static final RegistryEntry<Item> STINGLESS_BEE_HELMET_1 = register("stingless_bee_helmet_1", (properties) -> new StinglessBeeHelmet(properties, 1));

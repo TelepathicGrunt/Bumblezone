@@ -20,6 +20,7 @@ import com.telepathicgrunt.the_bumblezone.entities.nonliving.HoneyCrystalShardEn
 import com.telepathicgrunt.the_bumblezone.entities.nonliving.PollenPuffEntity;
 import com.telepathicgrunt.the_bumblezone.entities.nonliving.PurpleSpikeEntity;
 import com.telepathicgrunt.the_bumblezone.entities.nonliving.SentryWatcherEntity;
+import com.telepathicgrunt.the_bumblezone.entities.nonliving.StickyGrabbyEntity;
 import com.telepathicgrunt.the_bumblezone.entities.nonliving.ThrownStingerSpearEntity;
 import com.telepathicgrunt.the_bumblezone.events.lifecycle.BzRegisterDataSerializersEvent;
 import com.telepathicgrunt.the_bumblezone.events.lifecycle.BzRegisterEntityAttributesEvent;
@@ -56,6 +57,7 @@ public class BzEntities {
     public static final RegistryEntry<EntityType<ThrownStingerSpearEntity>> THROWN_STINGER_SPEAR_ENTITY = ENTITIES.register("thrown_stinger_spear", () -> PlatformService.INSTANCE.createEntityType(ThrownStingerSpearEntity::new, MobCategory.MISC, 0.5F, 4, 20, "thrown_stinger_spear"));
     public static final RegistryEntry<EntityType<BeeStingerEntity>> BEE_STINGER_ENTITY = ENTITIES.register("bee_stinger", () -> PlatformService.INSTANCE.createEntityType(BeeStingerEntity::new, MobCategory.MISC, 0.5F, 4, 20, "bee_stinger"));
     public static final RegistryEntry<EntityType<HoneyCrystalShardEntity>> HONEY_CRYSTAL_SHARD = ENTITIES.register("honey_crystal_shard", () -> PlatformService.INSTANCE.createEntityType(HoneyCrystalShardEntity::new, MobCategory.MISC, 0.5F, 4, 20, "honey_crystal_shard"));
+    public static final RegistryEntry<EntityType<StickyGrabbyEntity>> STICKY_GRABBY_ENTITY = ENTITIES.register("sticky_grabby", () -> PlatformService.INSTANCE.createEntityType(StickyGrabbyEntity::new, MobCategory.MISC, 0.5F, 0.5F, 0.15f, 4, 3, "sticky_grabby"));
     public static final RegistryEntry<EntityType<ElectricRingEntity>> ELECTRIC_RING_ENTITY = ENTITIES.register("electric_ring_entity", () -> PlatformService.INSTANCE.createEntityType(ElectricRingEntity::new, MobCategory.MISC, 3F, 3F, 1.5F, 4, 20, "electric_ring_entity"));
     public static final RegistryEntry<EntityType<PurpleSpikeEntity>> PURPLE_SPIKE_ENTITY = ENTITIES.register("purple_spike_entity", () -> PlatformService.INSTANCE.createEntityType(PurpleSpikeEntity::new, MobCategory.MISC, 1F, 1F, 0F, 4, 20, "purple_spike_entity"));
     public static final RegistryEntry<EntityType<CosmicCrystalEntity>> COSMIC_CRYSTAL_ENTITY = ENTITIES.register("cosmic_crystal_entity", () -> PlatformService.INSTANCE.createEntityType(CosmicCrystalEntity::new, MobCategory.MISC, 1F, 2f, 1f, 8, 3, "cosmic_crystal_entity"));

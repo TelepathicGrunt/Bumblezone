@@ -24,6 +24,7 @@ import com.telepathicgrunt.the_bumblezone.items.datacomponents.KnowingEssenceStr
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.RagingEssenceCurrentTargetData;
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.RagingEssenceStateData;
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.RagingEssenceTimerData;
+import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.StinglessBeeHelmetData;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponentType;
@@ -65,6 +66,9 @@ public class BzDataComponents {
 
     public static final RegistryEntry<DataComponentType<CustomData>> BEE_CANNON_DATA = DATA_COMPONENT_TYPE.register(
             "bee_cannon_data", () -> buildSyncPersistentComponent(CustomData.CODEC, CustomData.STREAM_CODEC));
+
+    public static final RegistryEntry<DataComponentType<StickyGrabbyData>> STICKY_GRABBY_DATA = DATA_COMPONENT_TYPE.register(
+            "sticky_grabby", () -> buildSyncPersistentComponentRegistryFriendly(StickyGrabbyData.DIRECT_CODEC, StickyGrabbyData.DIRECT_STREAM_CODEC));
 
     public static final RegistryEntry<DataComponentType<CustomData>> BUZZING_BRIEFCASE_DATA = DATA_COMPONENT_TYPE.register(
             "buzzing_briefcase_data", () -> buildSyncPersistentComponent(CustomData.CODEC, CustomData.STREAM_CODEC));

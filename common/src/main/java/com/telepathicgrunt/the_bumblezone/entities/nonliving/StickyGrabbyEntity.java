@@ -1,0 +1,421 @@
+package com.telepathicgrunt.the_bumblezone.entities.nonliving;
+
+import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
+import com.telepathicgrunt.the_bumblezone.modinit.BzDataComponents;
+import com.telepathicgrunt.the_bumblezone.modinit.BzEntities;
+import com.telepathicgrunt.the_bumblezone.modinit.BzSounds;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public class StickyGrabbyEntity extends Projectile {
+    private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> OWNER_ENTITY = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
+    private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> ATTACHED_ENTITY_TARGET = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
+    private static final EntityDataAccessor<Optional<BlockPos>> ATTACHED_BLOCK_TARGET = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+
+    public static byte PULL_TARGET_BYTE = (byte)243;
+    public static byte PULL_OWNER_BYTE = (byte)244;
+    public static int MAX_DISTANCE_FROM_OWNER = 2400;
+
+    private final double pullStrength;
+    private final double traversalStrength;
+    private final double throwStrength;
+    private final InterpolationHandler interpolationHandler = new InterpolationHandler(this);
+
+    public StickyGrabbyEntity(EntityType<? extends StickyGrabbyEntity> entityType, Level world) {
+        super(entityType, world);
+        this.pullStrength = 1;
+        this.traversalStrength = 1;
+        this.throwStrength = 1;
+    }
+
+    public StickyGrabbyEntity(Level level, Player player, double throwStrength, double pullStrength, double traversalStrength) {
+        super(BzEntities.STICKY_GRABBY_ENTITY.get(), level);
+        this.pullStrength = pullStrength;
+        this.traversalStrength = traversalStrength;
+        this.throwStrength = throwStrength;
+        this.setOwner(player);
+        this.setOwnerEntityUUID(player.getUUID());
+        float xRot1 = player.getXRot();
+        float yRot1 = player.getYRot();
+        float yCos = Mth.cos(-yRot1 * (float) (Math.PI / 180.0) - (float) Math.PI);
+        float ySin = Mth.sin(-yRot1 * (float) (Math.PI / 180.0) - (float) Math.PI);
+        float xCos = -Mth.cos(-xRot1 * (float) (Math.PI / 180.0));
+        float xSin = Mth.sin(-xRot1 * (float) (Math.PI / 180.0));
+        double x1 = player.getX() - ySin * 0.3;
+        double y1 = player.getEyeY();
+        double z1 = player.getZ() - yCos * 0.3;
+        this.snapTo(x1, y1, z1, yRot1, xRot1);
+        Vec3 newMovement = new Vec3(-ySin, Mth.clamp(-(xSin / xCos), -5.0F, 5.0F), -yCos);
+        double dist = newMovement.length();
+        newMovement = newMovement.multiply(
+                1.5f / dist + this.random.triangle(0.5, 0.0103365),
+                1.5f / dist + this.random.triangle(0.5, 0.0103365),
+                1.5f / dist + this.random.triangle(0.5, 0.0103365)
+        ).scale(this.throwStrength);
+        this.setDeltaMovement(newMovement);
+        this.setYRot((float)(Mth.atan2(newMovement.x, newMovement.z) * 180.0F / (float)Math.PI));
+        this.setXRot((float)(Mth.atan2(newMovement.y, newMovement.horizontalDistance()) * 180.0F / (float)Math.PI));
+        this.yRotO = this.getYRot();
+        this.xRotO = this.getXRot();
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(OWNER_ENTITY, Optional.empty());
+        builder.define(ATTACHED_ENTITY_TARGET, Optional.empty());
+        builder.define(ATTACHED_BLOCK_TARGET, Optional.empty());
+    }
+
+    public Optional<EntityReference<LivingEntity>> getOwnerEntityUUID() {
+        return this.entityData.get(OWNER_ENTITY);
+    }
+
+    public void setOwnerEntityUUID(UUID ownerEntityUUID) {
+        if (ownerEntityUUID == null) {
+            this.entityData.set(OWNER_ENTITY, Optional.empty());
+            return;
+        }
+
+        this.entityData.set(OWNER_ENTITY, Optional.of(EntityReference.of(ownerEntityUUID)));
+    }
+
+    public Optional<EntityReference<LivingEntity>> getAttachedEntityTargetUUID() {
+        return this.entityData.get(ATTACHED_ENTITY_TARGET);
+    }
+
+    public void setAttachedEntityTargetUUID(UUID attachedEntityTargetUUID) {
+        if (attachedEntityTargetUUID == null) {
+            this.entityData.set(ATTACHED_ENTITY_TARGET, Optional.empty());
+            return;
+        }
+
+        this.entityData.set(ATTACHED_ENTITY_TARGET, Optional.of(EntityReference.of(attachedEntityTargetUUID)));
+    }
+
+    public Optional<BlockPos> getAttachedBlockTargetPosition() {
+        return this.entityData.get(ATTACHED_BLOCK_TARGET);
+    }
+
+    public void setAttachedBlockTargetPosition(BlockPos attachedBlockTargetPosition) {
+        if (attachedBlockTargetPosition == null) {
+            this.entityData.set(ATTACHED_ENTITY_TARGET, Optional.empty());
+            return;
+        }
+
+        this.entityData.set(ATTACHED_BLOCK_TARGET, Optional.ofNullable(attachedBlockTargetPosition));
+    }
+
+    @Override
+    protected AABB makeBoundingBox() {
+        return super.makeBoundingBox().move(0, -0.1f, 0);
+    }
+
+    @Override
+    public void tick() {
+        Optional<EntityReference<LivingEntity>> ownerEntityUUID = this.getOwnerEntityUUID();
+        if (ownerEntityUUID.isPresent()) {
+            Entity owner = this.level().getEntity(ownerEntityUUID.get().getUUID());
+            if (owner == null) {
+                this.discard();
+                return;
+            }
+            else if (owner instanceof Player player && shouldStopBeingThrown(player)) {
+                this.discard();
+                return;
+            }
+        }
+        else {
+            this.discard();
+            return;
+        }
+
+        Optional<EntityReference<LivingEntity>> attachedEntityUuid = this.getAttachedEntityTargetUUID();
+        if (attachedEntityUuid.isPresent()) {
+            Entity attachedEntity = this.level().getEntity(attachedEntityUuid.get().getUUID());
+            if (attachedEntity == null || attachedEntity.isRemoved() || !attachedEntity.canInteractWithLevel()) {
+                this.setAttachedEntityTargetUUID(null);
+                this.setNoGravity(false);
+            }
+            else {
+                // Lock the hand to attached entity position at same spot fishing bobbers stick at
+                this.setPos(attachedEntity.getX(), attachedEntity.getY(0.8), attachedEntity.getZ());
+            }
+        }
+
+        Optional<BlockPos> attachedBlockTarget = this.getAttachedBlockTargetPosition();
+        if (attachedBlockTarget.isPresent()) {
+            this.addDeltaMovement(Vec3.ZERO);
+
+            BlockState blockState = this.level().getBlockState(attachedBlockTarget.get());
+            Entity owner = this.level().getEntity(ownerEntityUUID.get().getUUID());
+
+            // Owner always exist here because we already checked for presence in world earlier
+            if (blockState.getCollisionShape(level(), attachedBlockTarget.get(), CollisionContext.of(owner)).isEmpty()) {
+                this.setAttachedBlockTargetPosition(null);
+                this.setNoGravity(false);
+            }
+        }
+
+        if (attachedBlockTarget.isEmpty() && attachedEntityUuid.isEmpty()) {
+            this.getInterpolation().interpolate();
+            super.tick();
+            this.checkCollision();
+
+            BlockPos blockPos = this.blockPosition();
+            FluidState fluidState = this.level().getFluidState(blockPos);
+            if (!this.onGround()) {
+                this.setDeltaMovement(this.getDeltaMovement().add(0.0, fluidState.isEmpty() ? -0.03 : -0.001, 0.0));
+            }
+
+            this.move(MoverType.SELF, this.getDeltaMovement());
+            this.applyEffectsFromBlocks();
+            this.updateRotation();
+            if (this.onGround() || this.horizontalCollision) {
+                this.setDeltaMovement(Vec3.ZERO);
+            }
+
+            double inertia = 0.92;
+            this.setDeltaMovement(this.getDeltaMovement().scale(inertia));
+            this.reapplyPosition();
+        }
+
+    }
+
+    private boolean shouldStopBeingThrown(Player owner) {
+        if (owner.canInteractWithLevel()) {
+            ItemStack selectedItem = owner.getMainHandItem();
+            ItemStack selectedItemOffHand = owner.getOffhandItem();
+            StickyGrabbyData stickyGrabbyData = selectedItem.get(BzDataComponents.STICKY_GRABBY_DATA.get());
+            StickyGrabbyData stickyGrabbyDataOffHand = selectedItemOffHand.get(BzDataComponents.STICKY_GRABBY_DATA.get());
+
+            if (stickyGrabbyData != null &&
+                stickyGrabbyData.spawnedHand().isPresent() &&
+                stickyGrabbyData.spawnedHand().get().equals(this.uuid))
+            {
+                if (this.tickCount > 5 && this.distanceTo(owner) < 3) {
+                    selectedItem.set(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData());
+                    return true;
+                }
+
+                if (this.distanceToSqr(owner) <= MAX_DISTANCE_FROM_OWNER) {
+                    return false;
+                }
+
+                selectedItem.set(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData());
+            }
+            else if (stickyGrabbyDataOffHand != null &&
+                    stickyGrabbyDataOffHand.spawnedHand().isPresent() &&
+                    stickyGrabbyDataOffHand.spawnedHand().get().equals(this.uuid))
+            {
+                if (this.tickCount > 5 && this.distanceTo(owner) < 3) {
+                    selectedItemOffHand.set(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData());
+                    return true;
+                }
+
+                if (this.distanceToSqr(owner) <= MAX_DISTANCE_FROM_OWNER) {
+                    return false;
+                }
+
+                selectedItemOffHand.set(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData());
+            }
+        }
+
+
+        return true;
+    }
+
+    public void pull() {
+        if (this.getOwnerEntityUUID().isPresent()) {
+            Entity owner = this.level().getEntity(this.getOwnerEntityUUID().get().getUUID());
+            if (owner == null) {
+                this.discard();
+                return;
+            }
+
+            if (!this.level().isClientSide()) {
+                if (this.getAttachedEntityTargetUUID().isPresent()) {
+                    Entity attachedTarget = this.level().getEntity(this.getAttachedEntityTargetUUID().get().getUUID());
+                    if (attachedTarget != null) {
+                        this.pullEntity(attachedTarget, owner);
+
+                        // TODO: add advancement here
+                        this.level().broadcastEntityEvent(this, PULL_TARGET_BYTE);
+                    }
+                    else {
+                        this.setAttachedEntityTargetUUID(null);
+                    }
+                }
+                else if (this.getAttachedBlockTargetPosition().isPresent()) {
+                    this.pullOwner(owner);
+
+                    // TODO: add advancement here
+                    this.level().broadcastEntityEvent(this, PULL_OWNER_BYTE);
+                }
+                else {
+                    this.discard();
+                }
+            }
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == PULL_TARGET_BYTE && this.level().isClientSide() && this.getAttachedEntityTargetUUID().isPresent()) {
+            Entity attachedTarget = this.level().getEntity(this.getAttachedEntityTargetUUID().get().getUUID());
+            Entity owner = this.level().getEntity(this.getOwnerEntityUUID().get().getUUID());
+            if (owner == null) {
+                this.discard();
+                return;
+            }
+
+            if (attachedTarget instanceof Player player && player.isLocalPlayer() && owner != null) {
+                this.pullEntity(player, owner);
+            }
+        }
+        else if (id == PULL_OWNER_BYTE && this.level().isClientSide() && this.getAttachedBlockTargetPosition().isPresent()) {
+            Entity owner = this.level().getEntity(this.getOwnerEntityUUID().get().getUUID());
+            if (owner == null) {
+                this.discard();
+                return;
+            }
+
+            if (owner instanceof Player player && player.isLocalPlayer()) {
+                this.pullOwner(player);
+            }
+        }
+        super.handleEntityEvent(id);
+    }
+
+    protected void pullEntity(Entity entity, Entity owner) {
+        // TODO: pull strength affected by entity size and tag for ignore size
+        Vec3 delta = new Vec3(
+                owner.getX() - this.getX(),
+                owner.getY() - this.getY(),
+                owner.getZ() - this.getZ()
+        ).scale(0.1 * this.pullStrength);
+        entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
+        if (owner instanceof Player player) {
+            player.swing(player.getUsedItemHand());
+        }
+    }
+
+    protected void pullOwner(Entity owner) {
+        Vec3 delta = new Vec3(
+                this.getX() - owner.getX(),
+                this.getY() - owner.getY(),
+                this.getZ() - owner.getZ()
+        ).normalize().scale(0.5 * this.traversalStrength);
+        owner.setDeltaMovement(owner.getDeltaMovement().add(delta));
+        if (owner instanceof Player player) {
+            player.swing(player.getUsedItemHand());
+        }
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult entityHitResult) {
+        // TODO: Tag for pullable entities
+        super.onHitEntity(entityHitResult);
+        if (!this.level().isClientSide()) {
+            this.setNoGravity(true);
+            this.setAttachedEntityTargetUUID(entityHitResult.getEntity().getUUID());
+        }
+    }
+
+    @Override
+    protected void onHitBlock(BlockHitResult hitResult) {
+        // TODO: Tag for attachable blocks
+        super.onHitBlock(hitResult);
+        if (!this.level().isClientSide() && this.getAttachedBlockTargetPosition().isEmpty()) {
+            this.setNoGravity(true);
+            this.level().broadcastEntityEvent(this, (byte)3);
+            this.setAttachedBlockTargetPosition(hitResult.getBlockPos());
+            // TODO: Custom sticky grabby sound
+            this.level().playSound(null, this.blockPosition(), BzSounds.DIRT_PELLET_HIT.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+        }
+    }
+
+    @Override
+    public boolean isPickable() {
+        return true;
+    }
+
+    @Override
+    public float getPickRadius() {
+        double speed = this.getDeltaMovement().length();
+        return (float) Math.max(speed, 8);
+    }
+
+    private void checkCollision() {
+        HitResult hitResult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+        this.hitTargetOrDeflectSelf(hitResult);
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity entity) {
+        return super.canHitEntity(entity) || entity.isAlive() && entity instanceof ItemEntity;
+    }
+
+    @Override
+    public InterpolationHandler getInterpolation() {
+        return this.interpolationHandler;
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        return distance < MAX_DISTANCE_FROM_OWNER * MAX_DISTANCE_FROM_OWNER;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        if (this.getOwnerEntityUUID().isPresent()) {
+            output.store("ownerUUID", UUIDUtil.CODEC, this.getOwnerEntityUUID().get().getUUID());
+        }
+        if (this.getAttachedEntityTargetUUID().isPresent()) {
+            output.store("attachedEntityUUID", UUIDUtil.CODEC, this.getAttachedEntityTargetUUID().get().getUUID());
+        }
+        if (this.getAttachedBlockTargetPosition().isPresent()) {
+            output.store("attachedPosition", BlockPos.CODEC, this.getAttachedBlockTargetPosition().get());
+        }
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.setOwnerEntityUUID(input.read("ownerUUID", UUIDUtil.CODEC).orElse(null));
+        this.setAttachedEntityTargetUUID(input.read("attachedEntityUUID", UUIDUtil.CODEC).orElse(null));
+        this.setAttachedBlockTargetPosition(input.read("attachedPosition", BlockPos.CODEC).orElse(null));
+    }
+}

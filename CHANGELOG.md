@@ -1,5 +1,8 @@
 ### **(V.7.20.0 Changes) (26.1.2 Minecraft)**
 
+#### Items:
+Added Sticky Grabber item! (unfinished, needs textures, recipe, enchantments, lang entry, and bugfixes)
+
 #### Enchantments:
 Added Curative armor treasure enchantment that will make Poison, Nausea, and Paralyzed effect wear off faster. 
  Higher level makes the effects wear off faster. Rarely spawns on armor in Bumblezone's loot tables.

@@ -15,6 +15,7 @@ import com.telepathicgrunt.the_bumblezone.client.itemproperties.conditional.BeeC
 import com.telepathicgrunt.the_bumblezone.client.itemproperties.conditional.CreativeTabMarker;
 import com.telepathicgrunt.the_bumblezone.client.itemproperties.conditional.CrystalCannonCrystalCount;
 import com.telepathicgrunt.the_bumblezone.client.itemproperties.conditional.PollinatedBeeLeggings;
+import com.telepathicgrunt.the_bumblezone.client.itemproperties.conditional.ThrownStickyGrabby;
 import com.telepathicgrunt.the_bumblezone.client.itemproperties.rangeselect.HoneyCompassAngle;
 import com.telepathicgrunt.the_bumblezone.client.itemtintsources.PotionCandleItemTintSource;
 import com.telepathicgrunt.the_bumblezone.client.particles.DustParticle;
@@ -49,6 +50,7 @@ import com.telepathicgrunt.the_bumblezone.client.rendering.rootmin.RootminModel;
 import com.telepathicgrunt.the_bumblezone.client.rendering.rootmin.RootminRenderer;
 import com.telepathicgrunt.the_bumblezone.client.rendering.sentrywatcher.SentryWatcherModel;
 import com.telepathicgrunt.the_bumblezone.client.rendering.sentrywatcher.SentryWatcherRenderer;
+import com.telepathicgrunt.the_bumblezone.client.rendering.stickygrabby.StickyGrabbyRenderer;
 import com.telepathicgrunt.the_bumblezone.client.rendering.stingerspear.StingerSpearModel;
 import com.telepathicgrunt.the_bumblezone.client.rendering.stingerspear.StingerSpearRenderer;
 import com.telepathicgrunt.the_bumblezone.client.rendering.variantbee.VariantBabyBeeModel;
@@ -164,6 +166,7 @@ public class BumblezoneClient {
         event.registrator().accept(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "crystal_cannon_crystal_count"), CrystalCannonCrystalCount.MAP_CODEC);
         event.registrator().accept(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "is_creative_tab_icon"), CreativeTabMarker.MAP_CODEC);
         event.registrator().accept(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "pollinated_bee_leggings"), PollinatedBeeLeggings.MAP_CODEC);
+        event.registrator().accept(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "thrown_sticky_grabby"), ThrownStickyGrabby.MAP_CODEC);
         event.registrator().accept(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "ability_essence_is_active"), AbilityEssenceIsActive.MAP_CODEC);
         event.registrator().accept(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "ability_essence_is_locked_or_cooldown"), AbilityEssenceIsLockedOrCooldown.MAP_CODEC);
         event.registrator().accept(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "ability_essence_max_ability_use_remaining"), AbilityEssenceMaxAbilityUseRemaining.MAP_CODEC);
@@ -223,6 +226,7 @@ public class BumblezoneClient {
         event.register(BzEntities.SENTRY_WATCHER.get(), SentryWatcherRenderer::new);
         event.register(BzEntities.POLLEN_PUFF_ENTITY.get(), ThrownItemRenderer::new);
         event.register(BzEntities.DIRT_PELLET_ENTITY.get(), ThrownItemRenderer::new);
+        event.register(BzEntities.STICKY_GRABBY_ENTITY.get(), StickyGrabbyRenderer::new);
         event.register(BzEntities.THROWN_STINGER_SPEAR_ENTITY.get(), StingerSpearRenderer::new);
         event.register(BzEntities.BEE_STINGER_ENTITY.get(), BeeStingerRenderer::new);
         event.register(BzEntities.HONEY_CRYSTAL_SHARD.get(), HoneyCrystalShardRenderer::new);

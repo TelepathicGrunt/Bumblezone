@@ -3,7 +3,6 @@
   "package": "com.telepathicgrunt.the_bumblezone.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "gameplay.ServerBossEventAccessor",
     "blocks.AmethystClusterBlockMixin",
     "blocks.BeehiveBlockEntityMixin",
     "blocks.BeehiveMixin",
@@ -27,6 +26,7 @@
     "blocks.VineBlockAccessor",
     "blocks.WaterEquivalenceMixin",
     "blocks.WaterlogForPlacingBlockMixin",
+    "client.EntityRendererAccessor",
     "effects.ClearAllStatusEffectsConsumeEffectMixin",
     "effects.MobEffectInstanceAccessor",
     "enchantments.EnchantmentMixin",
@@ -66,6 +66,7 @@
     "entities.ServerPlayerMixin",
     "entities.TrackerAccessor",
     "gameplay.ItemCooldownsAccessor",
+    "gameplay.ServerBossEventAccessor",
     "gameplay.ServerGamePacketListenerImplAccessor",
     "gameplay.ServerPlayerGameModeMixin",
     "items.GlassBottleUseMixin",
