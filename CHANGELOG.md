@@ -1,3 +1,9 @@
+### **(V.7.20.3 Changes) (1.21.1 Minecraft)**
+
+#### Mod Compat:
+(Fabric): Fixed crash with Twilight Forest Chain Block item projectile
+
+
 ### **(V.7.20.2 Changes) (1.21.1 Minecraft)**
 
 #### Loot:

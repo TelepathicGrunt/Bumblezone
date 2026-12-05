@@ -11,13 +11,18 @@ public class FabricTwilightForestCompatService implements TwilightForestCompatSe
 
     public boolean getIsEnderArrow(Entity entity) {
         // From Porting Lib's implementation
-        CompoundTag compoundTag = entity.saveWithoutId(new CompoundTag());
-        ListTag tagList = compoundTag.getList("Tags", Tag.TAG_STRING);
-        for (int i = 0; i < tagList.size(); i++) {
-            if (tagList.getString(i).equals("twilightforest:ender")) {
-                return true;
+        // try/catch to avoid crash when entity is unsafe with `saveWithoutId` call.
+        try {
+            CompoundTag compoundTag = entity.saveWithoutId(new CompoundTag());
+            ListTag tagList = compoundTag.getList("Tags", Tag.TAG_STRING);
+            for (int i = 0; i < tagList.size(); i++) {
+                if (tagList.getString(i).equals(ENDER_BOW_ATTACHED_TAG)) {
+                    return true;
+                }
             }
         }
+        catch (Exception ignored){}
+
         return false;
     }
 }
