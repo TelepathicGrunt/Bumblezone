@@ -13,8 +13,13 @@ public class FabricTwilightForestCompatService implements TwilightForestCompatSe
     @Override
     public boolean getEnderArrowData(Entity entity) {
         // From Porting Lib's implementation
-        TagValueOutput tagvalueoutput = TagValueOutput.createWithContext(new ProblemReporter.ScopedCollector(Bumblezone.LOGGER), entity.level().registryAccess());
-        entity.saveWithoutId(tagvalueoutput);
+        // try/catch to avoid crash when entity is unsafe with `saveWithoutId` call.
+        try {
+            TagValueOutput tagvalueoutput = TagValueOutput.createWithContext(new ProblemReporter.ScopedCollector(Bumblezone.LOGGER), entity.level().registryAccess());
+            entity.saveWithoutId(tagvalueoutput);
+        }
+        catch (Exception ignored){}
+
         return tagvalueoutput.buildResult().getCompound("fabric:attachments").orElse(new CompoundTag()).getBoolean(ENDER_BOW_ATTACHED_TAG).orElse(false) ;
     }
 }
