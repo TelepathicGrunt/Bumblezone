@@ -17,9 +17,10 @@ public class FabricTwilightForestCompatService implements TwilightForestCompatSe
         try {
             TagValueOutput tagvalueoutput = TagValueOutput.createWithContext(new ProblemReporter.ScopedCollector(Bumblezone.LOGGER), entity.level().registryAccess());
             entity.saveWithoutId(tagvalueoutput);
+            return tagvalueoutput.buildResult().getCompound("fabric:attachments").orElse(new CompoundTag()).getBoolean(ENDER_BOW_ATTACHED_TAG).orElse(false) ;
         }
         catch (Exception ignored){}
 
-        return tagvalueoutput.buildResult().getCompound("fabric:attachments").orElse(new CompoundTag()).getBoolean(ENDER_BOW_ATTACHED_TAG).orElse(false) ;
-    }
+        return false;
+   }
 }
