@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "the_bumblezone:sticky_grabber",
+  "ingredients": [
+    "minecraft:lead",
+    "minecraft:slime_ball",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "the_bumblezone:sticky_grabber"
+  }
+}

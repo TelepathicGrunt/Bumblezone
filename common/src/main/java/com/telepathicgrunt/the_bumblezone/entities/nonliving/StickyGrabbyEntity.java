@@ -350,6 +350,7 @@ public class StickyGrabbyEntity extends Projectile {
         if (!this.level().isClientSide()) {
             this.setNoGravity(true);
             this.setAttachedEntityTargetUUID(entityHitResult.getEntity().getUUID());
+            this.playSound(BzSounds.STICKY_GRABBY_STICKS.get(), 1.0F, (this.getRandom().nextFloat() * 0.1F) + 0.9F);
         }
     }
 
@@ -361,8 +362,7 @@ public class StickyGrabbyEntity extends Projectile {
             this.setNoGravity(true);
             this.level().broadcastEntityEvent(this, (byte)3);
             this.setAttachedBlockTargetPosition(hitResult.getBlockPos());
-            // TODO: Custom sticky grabby sound
-            this.level().playSound(null, this.blockPosition(), BzSounds.DIRT_PELLET_HIT.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+            this.playSound(BzSounds.STICKY_GRABBY_STICKS.get(), 1.0F, (this.getRandom().nextFloat() * 0.1F) + 0.9F);
         }
     }
 

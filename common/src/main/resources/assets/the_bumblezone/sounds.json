@@ -1040,6 +1040,56 @@
     ],
     "subtitle": "subtitles.item.the_bumblezone.crystal_cannon.fire"
   },
+  "item.the_bumblezone.sticky_grabby.throws": {
+    "sounds": [
+      {
+        "name": "mob/slime/small1",
+        "volume": 0.4,
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/slime/small2",
+        "volume": 0.4,
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/slime/small3",
+        "volume": 0.4,
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/slime/small4",
+        "volume": 0.4,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.item.the_bumblezone.sticky_grabby.throws"
+  },
+  "entity.the_bumblezone.sticky_grabby.sticks": {
+    "sounds": [
+      {
+        "name": "mob/slime/big1",
+        "volume": 0.8,
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/slime/big2",
+        "volume": 0.8,
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/slime/big3",
+        "volume": 0.8,
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/slime/big4",
+        "volume": 0.8,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.entity.the_bumblezone.sticky_grabby.sticks"
+  },
   "entity.the_bumblezone.bee_stinger.hit": {
     "sounds": [
       {

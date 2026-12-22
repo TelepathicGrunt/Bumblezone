@@ -79,8 +79,7 @@ public class StickyGrabby extends Item {
 
         if (!pulled) {
             if (!level.isClientSide() && stickyGrabbyData != null && !stickyGrabbyData.thrown()) {
-                // TODO; Sticky grabby throw sound
-                level.playSound(null, player.getX(), player.getY(), player.getZ(), BzSounds.DIRT_PELLET_THROW.get(), SoundSource.PLAYERS, 0.5F, 0.4F / (player.getRandom().nextFloat() * 0.4F + 0.8F));
+                level.playSound(null, player.blockPosition(), BzSounds.STICKY_GRABBY_THROWS.get(), SoundSource.PLAYERS, 1.0F, (player.getRandom().nextFloat() * 0.1F) + 0.9F);
                 // TODO: Enchantment to increase throw speed
                 // TODO: enchantment to increase pull power
                 StickyGrabbyEntity stickyGrabbyEntity = new StickyGrabbyEntity(level, player, 1, 1, 1);

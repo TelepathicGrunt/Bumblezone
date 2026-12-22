@@ -1,7 +1,9 @@
 ### **(V.7.20.0 Changes) (26.1.2 Minecraft)**
 
+// TODO: Advancement for Curative and Sticky grabby
+
 #### Items:
-Added Sticky Grabber item! (unfinished, needs textures, recipe, enchantments, lang entry, and bugfixes)
+Added Sticky Grabber item! (unfinished, needs textures, enchantments, and bugfixes)
 
 #### Enchantments:
 Added Curative armor treasure enchantment that will make Poison, Nausea, and Paralyzed effect wear off faster. 

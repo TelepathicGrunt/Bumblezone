@@ -64,6 +64,8 @@ public class BzSounds {
     public static final HolderRegistryEntry<SoundEvent> BEE_CANNON_FIRES = registerSoundEvent("item.the_bumblezone.bee_cannon.fire");
     public static final HolderRegistryEntry<SoundEvent> BUZZING_BRIEFCASE_RELEASES = registerSoundEvent("item.the_bumblezone.buzzing_briefcase.releases");
     public static final HolderRegistryEntry<SoundEvent> CRYSTAL_CANNON_FIRES = registerSoundEvent("item.the_bumblezone.crystal_cannon.fire");
+    public static final HolderRegistryEntry<SoundEvent> STICKY_GRABBY_THROWS = registerSoundEvent("item.the_bumblezone.sticky_grabby.throws");
+    public static final HolderRegistryEntry<SoundEvent> STICKY_GRABBY_STICKS = registerSoundEvent("entity.the_bumblezone.sticky_grabby.sticks");
     public static final HolderRegistryEntry<SoundEvent> SUGAR_WATER_DRINK = registerSoundEvent("item.the_bumblezone.sugar_water_bottle.drink");
     public static final HolderRegistryEntry<SoundEvent> ROYAL_JELLY_DRINK = registerSoundEvent("item.the_bumblezone.royal_jelly_bottle.drink");
     public static final HolderRegistryEntry<SoundEvent> ROYAL_JELLY_BLOCK_SLIDE = registerSoundEvent("block.the_bumblezone.royal_jelly_block.slide");
