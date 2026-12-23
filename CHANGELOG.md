@@ -5,3 +5,5 @@ Added new models and textures so Bumblezone armors appear correctly on baby mobs
 
 #### Mod Compat:
 (Fabric): Fixed crash with Twilight Forest Chain Block item projectile
+
+Fixed memory leak with worldgen compat with Productive Bees
