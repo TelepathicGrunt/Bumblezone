@@ -19,6 +19,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -57,7 +58,9 @@ public class BlockEntityCombOre extends Feature<NbtOreConfiguration> {
 			return false;
 		}
 
-		if (!IsNearSolidSurface(context, maxY, minY, Math.max(size, 1), blockposMutable)) {
+		Map<Long, ChunkAccess> chunkStorage = new HashMap<>();
+
+		if (!IsNearSolidSurface(context, chunkStorage, maxY, minY, Math.max(size, 1), blockposMutable)) {
 			return false;
 		}
 
@@ -87,7 +90,7 @@ public class BlockEntityCombOre extends Feature<NbtOreConfiguration> {
 
 					if(result * 100f < 1f && !(x == 0 && z == 0 && y * y >= (size * size))) {
 						blockposMutable.set(context.origin().getX() + x, context.origin().getY() + y, context.origin().getZ() + z);
-						cachedChunk = getCachedChunk(context.level(), blockposMutable);
+						cachedChunk = getCachedChunk(chunkStorage, context.level(), blockposMutable);
 
 						blockToReplace = cachedChunk.getBlockState(blockposMutable);
 						for(NbtOreConfiguration.TargetBlockState targetBlockState : context.config().targetStates) {
@@ -107,7 +110,7 @@ public class BlockEntityCombOre extends Feature<NbtOreConfiguration> {
 		return true;
 	}
 
-	private boolean IsNearSolidSurface(FeaturePlaceContext<NbtOreConfiguration> context, int maxY, int minY, float size, BlockPos.MutableBlockPos blockposMutable) {
+	private boolean IsNearSolidSurface(FeaturePlaceContext<NbtOreConfiguration> context, Map<Long, ChunkAccess> chunkStorage, int maxY, int minY, float size, BlockPos.MutableBlockPos blockposMutable) {
 		ChunkAccess cachedChunk;
 		int ySize = (int)(((maxY - minY) / 2f) + 0.5f);
 
@@ -120,7 +123,7 @@ public class BlockEntityCombOre extends Feature<NbtOreConfiguration> {
 					if (z == 0) daFlag += 1;
 					if (daFlag == 1) {
 						blockposMutable.set(context.origin().getX() + x, context.origin().getY() + y, context.origin().getZ() + z);
-						cachedChunk = getCachedChunk(context.level(), blockposMutable);
+						cachedChunk = getCachedChunk(chunkStorage, context.level(), blockposMutable);
 						BlockState blockToCheck = cachedChunk.getBlockState(blockposMutable);
 						if (!blockToCheck.is(Blocks.AIR)) {
 							return true;
@@ -133,25 +136,14 @@ public class BlockEntityCombOre extends Feature<NbtOreConfiguration> {
 		return false;
 	}
 
-
-	private static final Map<ResourceKey<Level>, Map<Long, ChunkAccess>> CACHED_CHUNKS_ALL_WORLDS = new WeakHashMap<>();
-	public ChunkAccess getCachedChunk(ServerLevelAccessor world, BlockPos blockpos) {
-
-		// get the world's cache or make one if map doesnt exist.
-		ResourceKey<Level> worldKey = world.getLevel().dimension();
-		Map<Long, ChunkAccess> worldStorage = CACHED_CHUNKS_ALL_WORLDS.computeIfAbsent(worldKey, k -> new WeakHashMap<>());
-
-		// shrink cache if it is too large to clear out old chunk refs no longer needed.
-		if(worldStorage.size() > 9){
-			worldStorage.clear();
-		}
+	public ChunkAccess getCachedChunk(Map<Long, ChunkAccess> chunkStorage, ServerLevelAccessor world, BlockPos blockpos) {
 
 		// gets the chunk saved or does the expensive .getChunk to get it if it isn't cached yet.
 		long posLong = (long) (blockpos.getX() >> 4) & 4294967295L | ((long)(blockpos.getZ() >> 4) & 4294967295L) << 32;
-		ChunkAccess cachedChunk = worldStorage.get(posLong);
+		ChunkAccess cachedChunk = chunkStorage.get(posLong);
 		if(cachedChunk == null){
 			cachedChunk = world.getChunk(blockpos);
-			worldStorage.put(posLong, cachedChunk);
+			chunkStorage.put(posLong, cachedChunk);
 		}
 
 		return cachedChunk;
