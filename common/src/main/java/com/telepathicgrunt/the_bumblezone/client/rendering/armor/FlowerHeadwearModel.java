@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 
 public class FlowerHeadwearModel extends HumanoidModel<HumanoidRenderState> {
     public static final ModelLayerLocation FLOWER_HEADWEAR_LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "flower_headwear"), "flower_headwear");
+    public static final ModelLayerLocation FLOWER_HEADWEAR_BABY_LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Bumblezone.MODID, "flower_headwear_baby"), "flower_headwear_baby");
 
     public final ModelPart head;
 
@@ -23,7 +24,7 @@ public class FlowerHeadwearModel extends HumanoidModel<HumanoidRenderState> {
         this.head = root.getChild("head");
     }
 
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer(boolean isBaby) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
@@ -33,7 +34,8 @@ public class FlowerHeadwearModel extends HumanoidModel<HumanoidRenderState> {
                 .texOffs(0, 0).addBox(3.0F, -3.75F, -3F, 5.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 0).addBox(-2.5F, -1.75F, -3F, 5.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 0).addBox(-8.0F, -9.25F, -3F, 5.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(0, 0).addBox(-8.0F, -3.75F, -3F, 5.0F, 5.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.5F, 0.0F));
+                .texOffs(0, 0).addBox(-8.0F, -3.75F, -3F, 5.0F, 5.0F, 1.0F, new CubeDeformation(0.0F)),
+            PartPose.offset(0.0F, isBaby ? 16.25F : 0.5F, isBaby ? 1F : 0.0F));
 
         head.addOrReplaceChild("hat", CubeListBuilder.create().addBox(0, 0, 0, 0, 0, 0, new CubeDeformation(0.0F)), PartPose.offset(0, 0, 0.0F));
         root.addOrReplaceChild("body", CubeListBuilder.create().addBox(0, 0, 0, 0, 0, 0, new CubeDeformation(0.0F)), PartPose.offset(0, 0, 0.0F));

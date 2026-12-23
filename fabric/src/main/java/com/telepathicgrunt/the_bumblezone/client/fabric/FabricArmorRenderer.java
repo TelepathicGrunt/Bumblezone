@@ -28,12 +28,12 @@ public class FabricArmorRenderer implements ArmorRenderer {
 
     @Override
     public void render(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, ItemStack itemStack, HumanoidRenderState humanoidRenderState, EquipmentSlot slot, int light, HumanoidModel<HumanoidRenderState> contextModel) {
-        Model<? super HumanoidRenderState> model = provider.getFinalModel(itemStack, slot, contextModel);
+        Model<? super HumanoidRenderState> model = provider.getFinalModel(itemStack, slot, contextModel, humanoidRenderState.isBaby);
         if (model == null) {
             return;
         }
 
-        Identifier armorTexture = provider.getArmorTexture(itemStack);
+        Identifier armorTexture = provider.getArmorTexture(itemStack, humanoidRenderState.isBaby);
 
         if (itemStack.is(BzItems.FLOWER_HEADWEAR.get())) {
             int dyeColor = DyedItemColor.getOrDefault(itemStack, itemStack.is(BzItems.FLOWER_HEADWEAR.get()) ? 0xFFE65439 : 0);

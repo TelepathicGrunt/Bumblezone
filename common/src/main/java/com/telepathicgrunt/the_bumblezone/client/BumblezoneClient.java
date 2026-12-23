@@ -26,6 +26,7 @@ import com.telepathicgrunt.the_bumblezone.client.particles.VoiceParticle;
 import com.telepathicgrunt.the_bumblezone.client.particles.WindParticle;
 import com.telepathicgrunt.the_bumblezone.client.rendering.HiddenEffectIconRenderer;
 import com.telepathicgrunt.the_bumblezone.client.rendering.armor.BeeArmorModel;
+import com.telepathicgrunt.the_bumblezone.client.rendering.armor.BeeBabyArmorModel;
 import com.telepathicgrunt.the_bumblezone.client.rendering.armor.FlowerHeadwearModel;
 import com.telepathicgrunt.the_bumblezone.client.rendering.beehemoth.BeehemothModel;
 import com.telepathicgrunt.the_bumblezone.client.rendering.beehemoth.BeehemothRenderer;
@@ -201,7 +202,16 @@ public class BumblezoneClient {
         event.register(BeeArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(1), BeeArmorModel::createVariant2Chestplate);
         event.register(BeeArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(2), BeeArmorModel::createVariant2Leggings);
         event.register(BeeArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(3), BeeArmorModel::createVariant2Boots);
-        event.register(FlowerHeadwearModel.FLOWER_HEADWEAR_LAYER_LOCATION, FlowerHeadwearModel::createBodyLayer);
+        event.register(BeeBabyArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(0), BeeBabyArmorModel::createVariant1Head);
+        event.register(BeeBabyArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(1), BeeBabyArmorModel::createVariant1Chestplate);
+        event.register(BeeBabyArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(2), BeeBabyArmorModel::createVariant1Leggings);
+        event.register(BeeBabyArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(3), BeeBabyArmorModel::createVariant1Boots);
+        event.register(BeeBabyArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(0), BeeBabyArmorModel::createVariant2Head);
+        event.register(BeeBabyArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(1), BeeBabyArmorModel::createVariant2Chestplate);
+        event.register(BeeBabyArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(2), BeeBabyArmorModel::createVariant2Leggings);
+        event.register(BeeBabyArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(3), BeeBabyArmorModel::createVariant2Boots);
+        event.register(FlowerHeadwearModel.FLOWER_HEADWEAR_LAYER_LOCATION, () -> FlowerHeadwearModel.createBodyLayer(false));
+        event.register(FlowerHeadwearModel.FLOWER_HEADWEAR_BABY_LAYER_LOCATION, () -> FlowerHeadwearModel.createBodyLayer(true));
     }
 
     public static void registerEntityRenderers(BzRegisterEntityRenderersEvent event) {

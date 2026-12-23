@@ -155,7 +155,7 @@ public class NeoForgeClientEventManager {
                     return original;
                 }
 
-                return Objects.requireNonNullElse(provider.getFinalModel(itemStack, null, (HumanoidModel<? super HumanoidRenderState>) original), original);
+                return Objects.requireNonNullElse(provider.getFinalModel(itemStack, null, (HumanoidModel<? super HumanoidRenderState>) original, layerType == EquipmentClientInfo.LayerType.HUMANOID_BABY), original);
             }
 
             @Override
@@ -167,12 +167,12 @@ public class NeoForgeClientEventManager {
             }
 
             @Override
-            public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier _default) {
+            public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType layerType, EquipmentClientInfo.Layer layer, Identifier _default) {
                 if (provider == null) {
                     provider = NeoforgeArmorProviders.get(stack.getItem());
                 }
 
-                return provider.getArmorTexture(stack);
+                return provider.getArmorTexture(stack, layerType == EquipmentClientInfo.LayerType.HUMANOID_BABY);
             }
         };
     }

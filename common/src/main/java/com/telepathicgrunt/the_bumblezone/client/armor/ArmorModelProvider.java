@@ -23,17 +23,17 @@ public interface ArmorModelProvider {
     }
 
     static ArmorModelProvider get(Item item) {
-        return PROVIDERS.getOrDefault(item, (_, _, original) -> original);
+        return PROVIDERS.getOrDefault(item, (_, _, original, _) -> original);
     }
 
-    default Identifier getArmorTexture(ItemStack stack) {
+    default Identifier getArmorTexture(ItemStack stack, boolean isBaby) {
         return Identifier.fromNamespaceAndPath("minecraft", "textures/models/armor/leather_layer_1.png");
     }
 
-    @Nullable HumanoidModel<? super HumanoidRenderState> getModel(ItemStack stack, @Nullable EquipmentSlot equipmentSlot, HumanoidModel<? super HumanoidRenderState> original);
+    @Nullable HumanoidModel<? super HumanoidRenderState> getModel(ItemStack stack, @Nullable EquipmentSlot equipmentSlot, HumanoidModel<? super HumanoidRenderState> original, boolean isBaby);
 
-    default @Nullable Model<? super HumanoidRenderState> getFinalModel(ItemStack stack, @Nullable EquipmentSlot equipmentSlot, HumanoidModel<? super HumanoidRenderState> original) {
-        HumanoidModel<? super HumanoidRenderState> replacement = this.getModel(stack, equipmentSlot, original);
+    default @Nullable Model<? super HumanoidRenderState> getFinalModel(ItemStack stack, @Nullable EquipmentSlot equipmentSlot, HumanoidModel<? super HumanoidRenderState> original, boolean isBaby) {
+        HumanoidModel<? super HumanoidRenderState> replacement = this.getModel(stack, equipmentSlot, original, isBaby);
         if(replacement == null) {
             return null;
         }
