@@ -3,6 +3,7 @@ package com.telepathicgrunt.the_bumblezone.worldgen.features;
 import com.mojang.serialization.Codec;
 import com.telepathicgrunt.the_bumblezone.blocks.CarvableWax;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
+import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import com.telepathicgrunt.the_bumblezone.worldgen.features.configs.BiomeBasedConfig;
@@ -53,6 +54,7 @@ public class CarvableWaxRoads extends Feature<BiomeBasedConfig> {
         BlockState currentBlockState;
         BlockState previousBlockState;
         int maxY = 70;
+        //TODO fix roads
         for (int xOffset = 0; xOffset <= 15; xOffset++) {
             for (int zOffset = 0; zOffset <= 15; zOffset++) {
                 mutable.set(orgX + xOffset, maxY, orgZ + zOffset);
@@ -64,7 +66,7 @@ public class CarvableWaxRoads extends Feature<BiomeBasedConfig> {
                 while (mutable.getY() >= 20) {
                     currentBlockState = bulkSectionAccess.getBlockState(mutable);
 
-                    if (!currentBlockState.is(BlockTags.DIRT) ||
+                    if ((!currentBlockState.is(BzTags.SURFACE_DIRT_BASED_GROUND_BLOCKS)) ||
                         previousBlockState == null ||
                         !previousBlockState.getCollisionShape(context.level(), mutable).isEmpty())
                     {

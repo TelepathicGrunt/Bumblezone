@@ -28,6 +28,7 @@ public class BzTags {
     public static final TagKey<Block> HONEYCOMBS_THAT_FEATURES_CAN_CARVE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "worldgen_checks/honeycombs_that_features_can_carve"));
     public static final TagKey<Block> BLOCKS_THAT_HONEYCOMB_HOLE_CAN_CARVE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "worldgen_checks/blocks_that_honeycomb_hole_can_carve"));
     public static final TagKey<Block> BLOCKS_THAT_HONEYCOMB_HOLE_AIR_CAN_CARVE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "worldgen_checks/blocks_that_honeycomb_hole_air_can_carve"));
+    public static final TagKey<Block> SURFACE_DIRT_BASED_GROUND_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "worldgen_checks/surface_dirt_based_ground_blocks"));
     public static final TagKey<Block> FORCE_CAVE_TO_NOT_CARVE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "worldgen_checks/force_cave_to_not_carve"));
     public static final TagKey<Block> WEB_BRIDGE_VALID_SURFACES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "web_bridge/valid_surfaces"));
     public static final TagKey<Block> WRATH_ACTIVATING_BLOCKS_WHEN_MINED = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "bee_aggression_in_dimension/wrath_activating_blocks_when_mined"));
