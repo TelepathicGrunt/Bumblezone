@@ -3,6 +3,7 @@ package com.telepathicgrunt.the_bumblezone.worldgen.features;
 import com.mojang.serialization.Codec;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import com.telepathicgrunt.the_bumblezone.worldgen.features.configs.TwoToneSpikeFeatureConfig;
 import net.minecraft.core.BlockPos;
@@ -15,15 +16,13 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class TwoToneSpikeFeature extends Feature<TwoToneSpikeFeatureConfig> {
     protected long seed;
-    protected static OpenSimplex2F noiseGen;
 
     public TwoToneSpikeFeature(Codec<TwoToneSpikeFeatureConfig> configFactory) {
         super(configFactory);
     }
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGen == null) {
-            noiseGen = new OpenSimplex2F(seed);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -117,7 +116,8 @@ public class TwoToneSpikeFeature extends Feature<TwoToneSpikeFeatureConfig> {
                         if (!state.canOcclude() && !state.is(BzBlocks.CRYSTALLINE_FLOWER.get()) && !state.is(BzTags.AIR_LIKE)) {
                             BlockState newState;
                             if (layer > ((height * 2) / 3f) +
-                                    noiseGen.noise3_Classic(
+                                    OpenSimplex2.noise3_ImproveXZ(
+                                            this.seed,
                                             blockpos$Mutable.getX(),
                                             blockpos$Mutable.getY(),
                                             blockpos$Mutable.getZ()) * 2)

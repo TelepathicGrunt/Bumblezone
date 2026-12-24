@@ -3,6 +3,7 @@ package com.telepathicgrunt.the_bumblezone.worldgen.features;
 import com.mojang.serialization.Codec;
 import com.telepathicgrunt.the_bumblezone.blocks.GlisteringHoneyCrystal;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import com.telepathicgrunt.the_bumblezone.worldgen.features.configs.BiomeBasedConfig;
@@ -18,11 +19,9 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class GlisteringHoneyCrystalCeilingBands extends Feature<BiomeBasedConfig> {
     protected long seed;
-    protected static OpenSimplex2F noiseGen;
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGen == null) {
-            noiseGen = new OpenSimplex2F(seed);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -71,10 +70,11 @@ public class GlisteringHoneyCrystalCeilingBands extends Feature<BiomeBasedConfig
                         continue;
                     }
 
-                    double noise1 = noiseGen.noise3_Classic(
+                    double noise1 = OpenSimplex2.noise3_ImproveXZ(
+                            this.seed,
                             mutable.getX() * 0.015D,
-                            mutable.getZ() * 0.015D,
-                            0);
+                            0,
+                            mutable.getZ() * 0.015D);
 
                     double threshold = 0.0175f;
                     double distanceFromThreshold = noise1 - 0.21f;
