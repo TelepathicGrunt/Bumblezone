@@ -7,7 +7,7 @@ import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
 import com.telepathicgrunt.the_bumblezone.modinit.BzFluids;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
 import com.telepathicgrunt.the_bumblezone.utils.GeneralUtils;
-import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2CachedColumnNoise;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,9 +33,14 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
     //https://github.com/Deadrik/TFC2
 
     protected long seed;
+    protected static OpenSimplex2CachedColumnNoise noiseGen;
+    protected static OpenSimplex2CachedColumnNoise noiseGen2;
+    private static final double IDEAL_OPENSIMPLEX2_PAIR_VERTICAL_SAMPLING_OFFSET = 0.4330127018922193; // sqrt(3)/4, half the distance between two lattice points vertically
 
     public void setSeed(long seed) {
-        if (this.seed != seed) {
+        if (this.seed != seed || noiseGen == null) {
+            noiseGen = new OpenSimplex2CachedColumnNoise(seed);
+            noiseGen2 = new OpenSimplex2CachedColumnNoise(seed + 3451);
             this.seed = seed;
         }
     }
@@ -74,60 +79,54 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
         int orgZ = context.origin().getZ();
 
         UnsafeBulkSectionAccess bulkSectionAccess = new UnsafeBulkSectionAccess(context.level());
-        for (int y = 15; y < context.chunkGenerator().getGenDepth() - 14; y++) {
-            if (y > disallowedBottomRange && y < disallowedTopRange) {
-                continue;
-            }
+        OpenSimplex2CachedColumnNoise.ColumnGenerator columnGenerator1 = noiseGen.columnGenerator();
+        OpenSimplex2CachedColumnNoise.ColumnGenerator columnGenerator2 = noiseGen2.columnGenerator();
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                columnGenerator1.setXZ((orgX + x) * 0.01D, (orgZ + z) * 0.01D);
+                columnGenerator2.setXZ((orgX + x) * 0.01D, (orgZ + z) * 0.01D);
+                for (int y = 15; y < context.chunkGenerator().getGenDepth() - 14; y++) {
+                    if (y > disallowedBottomRange && y < disallowedTopRange) {
+                        continue;
+                    }
 
-            mutableBlockPos.set(orgX, orgY, orgZ).move(0, y, 0);
-            if (bulkSectionAccess.getSection(mutableBlockPos).hasOnlyAir()) {
-                y += 16 - (y % 16);
-                continue;
-            }
-
-            for (int x = 0; x < 16; x++) {
-                for (int z = 0; z < 16; z++) {
                     mutableBlockPos.set(orgX, orgY, orgZ).move(x, y, z);
+                    if (bulkSectionAccess.getSection(mutableBlockPos).hasOnlyAir()) {
+                        y += 16;
+                        continue;
+                    }
 
-                    noise1 = Math.abs(OpenSimplex2.noise3_ImproveXZ(
-                            this.seed,
-                            mutableBlockPos.getX() * 0.01D,
-                            mutableBlockPos.getZ() * 0.01D,
-                            mutableBlockPos.getY() * 0.0325D));
+                    noise1 = Math.abs(columnGenerator1.getForY(mutableBlockPos.getY() * 0.0325D));
 
                     if (noise1 >= 0.1D) {
                         if (noise1 >= 0.6) {
-                            z += 6;
+                            y += 6;
                         }
                         else if (noise1 >= 0.55) {
-                            z += 4;
+                            y += 4;
                         }
-                        else if (noise1 >= 0.5) {
-                            z += 2;
+                        else if (noise1 >= 0.45) {
+                            y += 2;
                         }
                         continue;
                     }
 
-                    noise2 = OpenSimplex2.noise3_ImproveXZ(
-                            this.seed + 3451,
-                            mutableBlockPos.getX() * 0.01D,
-                            mutableBlockPos.getZ() * 0.01D,
-                            mutableBlockPos.getY() * 0.0325D);
+                    noise2 = columnGenerator2.getForY((mutableBlockPos.getY() * 0.0325D) + IDEAL_OPENSIMPLEX2_PAIR_VERTICAL_SAMPLING_OFFSET);
 
                     double heightPressure = Math.max((30f - y) / 90f, 0);
                     finalNoise = (noise1 * noise1) + (noise2 * noise2) + heightPressure;
 
-                    if (finalNoise < 0.035f) {
-                        carve(level, context.chunkGenerator(), bulkSectionAccess, mutableBlockPos, finalNoise, noise1);
+                    if (finalNoise < 0.05f) {
+                        carve(level, bulkSectionAccess, mutableBlockPos, finalNoise, noise1);
                     }
                     else if (finalNoise >= 0.6) {
-                        z += 6;
+                        y += 6;
                     }
-                    else if (finalNoise >= 0.4) {
-                        z += 4;
+                    else if (finalNoise >= 0.55) {
+                        y += 4;
                     }
-                    else if (finalNoise >= 0.2) {
-                        z += 2;
+                    else if (finalNoise >= 0.5) {
+                        y += 2;
                     }
                 }
             }
