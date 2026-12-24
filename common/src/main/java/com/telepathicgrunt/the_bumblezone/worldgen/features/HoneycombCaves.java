@@ -5,7 +5,8 @@ import com.telepathicgrunt.the_bumblezone.mixin.world.WorldGenRegionAccessor;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
 import com.telepathicgrunt.the_bumblezone.modinit.BzFluids;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
-import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
+import com.telepathicgrunt.the_bumblezone.utils.GeneralUtils;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,13 +33,9 @@ import java.util.List;
 
 public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
     protected long seed;
-    protected static OpenSimplex2F noiseGen;
-    protected static OpenSimplex2F noiseGen2;
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGen == null) {
-            noiseGen = new OpenSimplex2F(seed);
-            noiseGen2 = new OpenSimplex2F(seed + 1000);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -66,7 +63,7 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
 
         int disallowedBottomRange = Integer.MAX_VALUE;
         int disallowedTopRange = Integer.MIN_VALUE;
-        if (context.level() instanceof WorldGenRegion worldGenRegion) {
+        if (level instanceof WorldGenRegion worldGenRegion) {
             Registry<Structure> structureRegistry = worldGenRegion.registryAccess().registry(Registries.STRUCTURE).get();
             StructureManager structureManager = ((WorldGenRegionAccessor)worldGenRegion).bumblezone$getStructureManager();
             ChunkPos chunkPos = new ChunkPos(mutableBlockPos);
@@ -83,7 +80,7 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
         int orgY = context.origin().getY();
         int orgZ = context.origin().getZ();
 
-        UnsafeBulkSectionAccess bulkSectionAccess = new UnsafeBulkSectionAccess(context.level());
+        UnsafeBulkSectionAccess bulkSectionAccess = new UnsafeBulkSectionAccess(level);
         for (int y = 15; y < 241; y++) {
             if (y > disallowedBottomRange && y < disallowedTopRange) {
                 continue;
@@ -99,24 +96,26 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
                 for (int z = 0; z < 16; z++) {
                     mutableBlockPos.set(orgX, orgY, orgZ).move(x, y, z);
 
-                    double noise1 = noiseGen.noise3_Classic(
+                    double noise1 = OpenSimplex2.noise3_ImproveXZ(
+                            this.seed,
                             mutableBlockPos.getX() * 0.019D,
                             mutableBlockPos.getZ() * 0.019D,
                             mutableBlockPos.getY() * 0.038D);
 
-                    if (Math.abs(noise1) >= 0.037D) {
+                    if (Math.abs(noise1) >= 0.05D) {
                         z = zSkipping(z, Math.abs(noise1));
                         continue;
                     }
 
-                    double noise2 = noiseGen2.noise3_Classic(
+                    double noise2 = OpenSimplex2.noise3_ImproveXZ(
+                            this.seed + 1000,
                             mutableBlockPos.getX() * 0.019D,
                             mutableBlockPos.getZ() * 0.019D,
                             mutableBlockPos.getY() * 0.038D);
 
                     double finalNoise = noise1 * noise1 + noise2 * noise2;
 
-                    if (finalNoise < 0.0014f) {
+                    if (finalNoise < 0.0025f) {
                         hexagon(level, bulkSectionAccess, context.chunkGenerator(), mutableBlockPos, context.random(), noise1);
                     }
                     else z = zSkipping(z, finalNoise);
@@ -148,10 +147,10 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
         else if (noise1 >= 0.35) {
             z += 3;
         }
-        else if (noise1 >= 0.25) {
+        else if (noise1 >= 0.3) {
             z += 2;
         }
-        else if (noise1 >= 0.15) {
+        else if (noise1 >= 0.25) {
             z += 1;
         }
         return z;
@@ -196,17 +195,13 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
                                      int posResult)
     {
         if (blockState.canOcclude() && !blockState.canBeReplaced() && !blockState.is(BzTags.FORCE_CAVE_TO_NOT_CARVE)) {
+            boolean isBelowSealevel = blockPos.getY() < generator.getSeaLevel();
             boolean isNextToAir = shouldCloseOff(bulkSectionAccess, blockPos, mutable);
-            if (blockPos.getY() >= generator.getSeaLevel() && isNextToAir) return;
+            if (!isBelowSealevel && isNextToAir) return;
 
             if (posResult == 2) {
                 if (blockPos.getY() < generator.getSeaLevel()) {
-                    if (isNextToAir) {
-                        bulkSectionAccess.setBlockState(blockPos, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), false);
-                    }
-                    else {
-                        bulkSectionAccess.setBlockState(blockPos, BzFluids.SUGAR_WATER_BLOCK.get().defaultBlockState(), false);
-                    }
+                    bulkSectionAccess.setBlockState(blockPos, BzFluids.SUGAR_WATER_BLOCK.get().defaultBlockState(), false);
 
                     if (blockState.hasBlockEntity()) {
                         world.getChunk(blockPos).removeBlockEntity(blockPos);
