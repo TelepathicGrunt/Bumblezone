@@ -85,7 +85,7 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
         int orgY = context.origin().getY();
         int orgZ = context.origin().getZ();
 
-        UnsafeBulkSectionAccess bulkSectionAccess = new UnsafeBulkSectionAccess(context.level());
+        UnsafeBulkSectionAccess bulkSectionAccess = new UnsafeBulkSectionAccess(level);
         OpenSimplex2CachedColumnNoise.ColumnGenerator columnGenerator1 = noiseGen.columnGenerator();
         OpenSimplex2CachedColumnNoise.ColumnGenerator columnGenerator2 = noiseGen2.columnGenerator();
         for (int x = 0; x < 16; x++) {
