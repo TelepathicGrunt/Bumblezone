@@ -5,7 +5,7 @@ import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
 import com.telepathicgrunt.the_bumblezone.modinit.BzFluids;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
 import com.telepathicgrunt.the_bumblezone.utils.GeneralUtils;
-import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2CachedColumnNoise;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,9 +36,14 @@ import java.util.List;
 
 public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
     protected long seed;
+    protected static OpenSimplex2CachedColumnNoise noiseGen;
+    protected static OpenSimplex2CachedColumnNoise noiseGen2;
+    private static final double IDEAL_OPENSIMPLEX2_PAIR_VERTICAL_SAMPLING_OFFSET = 0.4330127018922193; // sqrt(3)/4, half the distance between two lattice points vertically
 
     public void setSeed(long seed) {
-        if (this.seed != seed) {
+        if (this.seed != seed || noiseGen == null) {
+            noiseGen = new OpenSimplex2CachedColumnNoise(seed);
+            noiseGen2 = new OpenSimplex2CachedColumnNoise(seed + 1000);
             this.seed = seed;
         }
     }
@@ -85,45 +90,39 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
         int orgY = context.origin().getY();
         int orgZ = context.origin().getZ();
 
-        UnsafeBulkSectionAccess bulkSectionAccess = new UnsafeBulkSectionAccess(level);
-        for (int y = 15; y < 241; y++) {
-            if (y > disallowedBottomRange && y < disallowedTopRange) {
-                continue;
-            }
-
-            mutableBlockPos.set(orgX, orgY, orgZ).move(0, y, 0);
-            if (bulkSectionAccess.getSection(mutableBlockPos).hasOnlyAir()) {
-                y += 16 - (y % 16);
-                continue;
-            }
-
-            for (int x = 0; x < 16; x++) {
-                for (int z = 0; z < 16; z++) {
-                    mutableBlockPos.set(orgX, orgY, orgZ).move(x, y, z);
-
-                    double noise1 = OpenSimplex2.noise3_ImproveXZ(
-                            this.seed,
-                            mutableBlockPos.getX() * 0.019D,
-                            mutableBlockPos.getZ() * 0.019D,
-                            mutableBlockPos.getY() * 0.038D);
-
-                    if (Math.abs(noise1) >= 0.05D) {
-                        z = zSkipping(z, Math.abs(noise1));
+        UnsafeBulkSectionAccess bulkSectionAccess = new UnsafeBulkSectionAccess(context.level());
+        OpenSimplex2CachedColumnNoise.ColumnGenerator columnGenerator1 = noiseGen.columnGenerator();
+        OpenSimplex2CachedColumnNoise.ColumnGenerator columnGenerator2 = noiseGen2.columnGenerator();
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                columnGenerator1.setXZ((orgX + x) * 0.019D, (orgZ + z) * 0.019D);
+                columnGenerator2.setXZ((orgX + x) * 0.019D, (orgZ + z) * 0.019D);
+                for (int y = 15; y < 241; y++) {
+                    if (y > disallowedBottomRange && y < disallowedTopRange) {
                         continue;
                     }
 
-                    double noise2 = OpenSimplex2.noise3_ImproveXZ(
-                            this.seed + 1000,
-                            mutableBlockPos.getX() * 0.019D,
-                            mutableBlockPos.getZ() * 0.019D,
-                            mutableBlockPos.getY() * 0.038D);
+                    mutableBlockPos.set(orgX, orgY, orgZ).move(x, y, z);
+                    if (bulkSectionAccess.getSection(mutableBlockPos).hasOnlyAir()) {
+                        y += 16;
+                        continue;
+                    }
+
+                    double noise1 = columnGenerator1.getForY(mutableBlockPos.getY() * 0.038D);
+
+                    if (Math.abs(noise1) >= 0.039D) {
+                        y = ySkipping(y, Math.abs(noise1));
+                        continue;
+                    }
+
+                    double noise2 = columnGenerator2.getForY((mutableBlockPos.getY() * 0.038D) + IDEAL_OPENSIMPLEX2_PAIR_VERTICAL_SAMPLING_OFFSET);
 
                     double finalNoise = noise1 * noise1 + noise2 * noise2;
 
-                    if (finalNoise < 0.0025f) {
+                    if (finalNoise < 0.002f) {
                         hexagon(level, bulkSectionAccess, context.chunkGenerator(), mutableBlockPos, context.random(), noise1, moddedCaveEdgeBlocks);
                     }
-                    else z = zSkipping(z, finalNoise);
+                    else y = ySkipping(y, finalNoise);
                 }
             }
         }
@@ -133,32 +132,32 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
     /// Noise generators giving a value very far from our threshold means there a large area where the noise value will remain too far.
     /// This attempts to skip those area in hopes we land into a spot that is much closer to our threshold where we can then be checking every block.
     /// Noise generators can be expensive to run so this is a neat small optimization. Values were chosen based on visual testing.
-    private int zSkipping(int z, double noise1) {
+    private int ySkipping(int y, double noise1) {
         if (noise1 >= 0.85) {
-            z += 8;
+            y += 8;
         }
         else if (noise1 >= 0.75) {
-            z += 7;
+            y += 7;
         }
         else if (noise1 >= 0.65) {
-            z += 6;
+            y += 6;
         }
         else if (noise1 >= 0.55) {
-            z += 5;
+            y += 5;
         }
         else if (noise1 >= 0.45) {
-            z += 4;
+            y += 4;
         }
         else if (noise1 >= 0.35) {
-            z += 3;
+            y += 3;
         }
-        else if (noise1 >= 0.3) {
-            z += 2;
+        else if (noise1 >= 0.28) {
+            y += 2;
         }
-        else if (noise1 >= 0.25) {
-            z += 1;
+        else if (noise1 >= 0.22) {
+            y += 1;
         }
-        return z;
+        return y;
     }
 
     private static void hexagon(
