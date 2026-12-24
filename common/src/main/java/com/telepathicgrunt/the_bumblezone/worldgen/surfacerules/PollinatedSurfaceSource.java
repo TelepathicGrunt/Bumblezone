@@ -1,5 +1,6 @@
 package com.telepathicgrunt.the_bumblezone.worldgen.surfacerules;
 
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,7 +26,6 @@ public record PollinatedSurfaceSource (BlockState resultState, RandomLayerStateR
     public static class RandomLayerStateRule implements SurfaceRules.SurfaceRule {
         protected final BlockState blockState;
         protected static long seed;
-        private static OpenSimplex2F noiseGenerator = null;
         private static final float xzScale = 0.035f;
         private static final float yScale = 0.015f;
         private final boolean haslayer;
@@ -36,8 +36,7 @@ public record PollinatedSurfaceSource (BlockState resultState, RandomLayerStateR
         }
 
         public static void initNoise(long seedIn) {
-            if (seed != seedIn || noiseGenerator == null) {
-                noiseGenerator = new OpenSimplex2F(seedIn);
+            if (seed != seedIn) {
                 seed = seedIn;
             }
         }
@@ -45,7 +44,11 @@ public record PollinatedSurfaceSource (BlockState resultState, RandomLayerStateR
         @Override
         public BlockState tryApply(int x, int y, int z) {
             if (haslayer) {
-                double noiseVal = noiseGenerator.noise3_Classic(x * xzScale, y * yScale, z * xzScale);
+                double noiseVal = OpenSimplex2.noise3_ImproveXZ(
+                        seed,
+                        x * xzScale,
+                        y * yScale,
+                        z * xzScale);
                 int layerHeight = Math.max(0, (int) (((noiseVal / 2D) + 0.5D) * 8D));
                 layerHeight = Math.min(8, layerHeight + this.blockState.getValue(BlockStateProperties.LAYERS));
                 return this.blockState.setValue(BlockStateProperties.LAYERS, layerHeight);

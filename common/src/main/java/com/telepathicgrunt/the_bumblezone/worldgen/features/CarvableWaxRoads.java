@@ -4,13 +4,12 @@ import com.mojang.serialization.Codec;
 import com.telepathicgrunt.the_bumblezone.blocks.CarvableWax;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
-import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import com.telepathicgrunt.the_bumblezone.worldgen.features.configs.BiomeBasedConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
@@ -21,11 +20,9 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class CarvableWaxRoads extends Feature<BiomeBasedConfig> {
     protected long seed;
-    protected static OpenSimplex2F noiseGen;
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGen == null) {
-            noiseGen = new OpenSimplex2F(seed);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -75,10 +72,11 @@ public class CarvableWaxRoads extends Feature<BiomeBasedConfig> {
                         continue;
                     }
 
-                    double noise1 = noiseGen.noise3_Classic(
+                    double noise1 = OpenSimplex2.noise3_ImproveXZ(
+                            this.seed,
                             mutable.getX() * 0.02225D,
-                            mutable.getZ() * 0.02225D,
-                            0);
+                            0,
+                            mutable.getZ() * 0.02225D);
 
                     double thresholdBorder = 0.0125f;
                     double thresholdInside = 0.0025f;
@@ -106,10 +104,11 @@ public class CarvableWaxRoads extends Feature<BiomeBasedConfig> {
                     }
 
                     if (!previousBlockState.getFluidState().isEmpty()) {
-                        double noise2 = noiseGen.noise3_Classic(
+                        double noise2 = OpenSimplex2.noise3_ImproveXZ(
+                                this.seed,
                                 mutable.getX() * -0.0011D,
-                                mutable.getZ() * -0.0011D,
-                                0);
+                                0,
+                                mutable.getZ() * -0.0011D);
 
                         double thresholdRootedDirt = 0.2f;
 

@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.telepathicgrunt.the_bumblezone.modinit.BzProcessors;
 import com.telepathicgrunt.the_bumblezone.utils.GeneralUtils;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,7 +38,6 @@ public class NoiseReplaceWithPropertiesProcessor extends StructureProcessor {
     private final float xzScale;
     private final float yScale;
     protected long seed;
-    private OpenSimplex2F noiseGenerator = null;
 
     public NoiseReplaceWithPropertiesProcessor(Block inputBlock, Block outputBlock, float threshold, float xzScale, float yScale) {
         this.inputBlock = inputBlock;
@@ -48,8 +48,7 @@ public class NoiseReplaceWithPropertiesProcessor extends StructureProcessor {
     }
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGenerator == null) {
-            noiseGenerator = new OpenSimplex2F(seed);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -64,7 +63,11 @@ public class NoiseReplaceWithPropertiesProcessor extends StructureProcessor {
 
         if (structureBlockInfoWorld.state().getBlock() == inputBlock) {
             BlockPos worldPos = structureBlockInfoWorld.pos();
-            double noiseVal = noiseGenerator.noise3_Classic(worldPos.getX() * xzScale, worldPos.getY() * yScale, worldPos.getZ() * xzScale);
+            double noiseVal = OpenSimplex2.noise3_ImproveXZ(
+                    this.seed,
+                    worldPos.getX() * xzScale,
+                    worldPos.getY() * yScale,
+                    worldPos.getZ() * xzScale);
 
             if ((noiseVal / 2D) + 0.5D < threshold) {
                 BlockState newBlockState = outputBlock.defaultBlockState();

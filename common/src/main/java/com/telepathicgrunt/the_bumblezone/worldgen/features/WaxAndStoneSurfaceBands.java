@@ -3,6 +3,7 @@ package com.telepathicgrunt.the_bumblezone.worldgen.features;
 import com.mojang.serialization.Codec;
 import com.telepathicgrunt.the_bumblezone.blocks.CarvableWax;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import com.telepathicgrunt.the_bumblezone.worldgen.features.configs.BiomeBasedConfig;
@@ -19,11 +20,9 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public class WaxAndStoneSurfaceBands extends Feature<BiomeBasedConfig> {
     protected long seed;
-    protected static OpenSimplex2F noiseGen;
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGen == null) {
-            noiseGen = new OpenSimplex2F(seed);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -72,10 +71,11 @@ public class WaxAndStoneSurfaceBands extends Feature<BiomeBasedConfig> {
                         continue;
                     }
 
-                    double noise1 = noiseGen.noise3_Classic(
+                    double noise1 = OpenSimplex2.noise3_ImproveXZ(
+                            this.seed,
                             mutable.getX() * 0.01D,
-                            mutable.getZ() * 0.01D,
-                            0);
+                            0,
+                            mutable.getZ() * 0.01D);
 
                     double finalNoise = noise1 * noise1;
 
@@ -102,10 +102,11 @@ public class WaxAndStoneSurfaceBands extends Feature<BiomeBasedConfig> {
                         }
                     }
 
-                    double noise2 = noiseGen.noise3_Classic(
+                    double noise2 = OpenSimplex2.noise3_ImproveXZ(
+                            this.seed,
                             mutable.getX() * -0.011D,
-                            mutable.getZ() * -0.011D,
-                            0);
+                            0,
+                            mutable.getZ() * -0.011D);
 
                     double finalNoise2 = noise2 * noise2;
 
