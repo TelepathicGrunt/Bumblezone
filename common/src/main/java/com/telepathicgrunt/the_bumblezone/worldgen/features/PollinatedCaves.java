@@ -3,9 +3,10 @@ package com.telepathicgrunt.the_bumblezone.worldgen.features;
 import com.mojang.serialization.Codec;
 import com.telepathicgrunt.the_bumblezone.blocks.PileOfPollen;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
+import com.telepathicgrunt.the_bumblezone.modinit.BzFluids;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
 import com.telepathicgrunt.the_bumblezone.utils.GeneralUtils;
-import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -30,13 +32,9 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
     //https://github.com/Deadrik/TFC2
 
     protected long seed;
-    protected static OpenSimplex2F noiseGen;
-    protected static OpenSimplex2F noiseGen2;
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGen == null) {
-            noiseGen = new OpenSimplex2F(seed);
-            noiseGen2 = new OpenSimplex2F(seed + 3451);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -90,31 +88,27 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
                 for (int z = 0; z < 16; z++) {
                     mutableBlockPos.set(orgX, orgY, orgZ).move(x, y, z);
 
-                    if (bulkSectionAccess.getSection(mutableBlockPos).hasOnlyAir()) {
-                        x = 16;
-                        y += 16 - (y % 16);
-                        break;
-                    }
-
-                    noise1 = Math.abs(noiseGen.noise3_Classic(
+                    noise1 = Math.abs(OpenSimplex2.noise3_ImproveXZ(
+                            this.seed,
                             mutableBlockPos.getX() * 0.01D,
                             mutableBlockPos.getZ() * 0.01D,
                             mutableBlockPos.getY() * 0.0325D));
 
-                    if (noise1 >= 0.037D) {
+                    if (noise1 >= 0.1D) {
                         if (noise1 >= 0.6) {
                             z += 6;
                         }
-                        else if (noise1 >= 0.4) {
+                        else if (noise1 >= 0.55) {
                             z += 4;
                         }
-                        else if (noise1 >= 0.2) {
+                        else if (noise1 >= 0.5) {
                             z += 2;
                         }
                         continue;
                     }
 
-                    noise2 = noiseGen2.noise3_Classic(
+                    noise2 = OpenSimplex2.noise3_ImproveXZ(
+                            this.seed + 3451,
                             mutableBlockPos.getX() * 0.01D,
                             mutableBlockPos.getZ() * 0.01D,
                             mutableBlockPos.getY() * 0.0325D);
@@ -122,8 +116,8 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
                     double heightPressure = Math.max((30f - y) / 90f, 0);
                     finalNoise = (noise1 * noise1) + (noise2 * noise2) + heightPressure;
 
-                    if (finalNoise < 0.015f) {
-                        carve(level, bulkSectionAccess, mutableBlockPos, finalNoise, noise1);
+                    if (finalNoise < 0.035f) {
+                        carve(level, context.chunkGenerator(), bulkSectionAccess, mutableBlockPos, finalNoise, noise1);
                     }
                     else if (finalNoise >= 0.6) {
                         z += 6;
@@ -140,7 +134,7 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
-    private static void carve(WorldGenLevel world, UnsafeBulkSectionAccess bulkSectionAccess, BlockPos.MutableBlockPos position, double finalNoise, double noise) {
+    private static void carve(WorldGenLevel level, ChunkGenerator generator, UnsafeBulkSectionAccess bulkSectionAccess, BlockPos.MutableBlockPos position, double finalNoise, double noise) {
         BlockState currentState = bulkSectionAccess.getBlockState(position);
         if (!currentState.isAir() &&
             currentState.getFluidState().isEmpty() &&
@@ -152,15 +146,24 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
                 if ((noise * 3) % 2 < 0.35D) {
                     bulkSectionAccess.setBlockState(position, BzBlocks.FILLED_POROUS_HONEYCOMB.get().defaultBlockState(), false);
                     if (currentState.hasBlockEntity()) {
-                        world.getChunk(position).removeBlockEntity(position);
+                        level.getChunk(position).removeBlockEntity(position);
                     }
+                }
+                return;
+            }
+
+            if (position.getY() < generator.getSeaLevel()) {
+                bulkSectionAccess.setBlockState(position, BzFluids.SUGAR_WATER_BLOCK.get().defaultBlockState(), false);
+
+                if (currentState.hasBlockEntity()) {
+                    level.getChunk(position).removeBlockEntity(position);
                 }
                 return;
             }
 
             // cannot carve next to fluids
             BlockPos.MutableBlockPos sidePos = new BlockPos.MutableBlockPos();
-            for (Direction direction : Direction.values()) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
                 sidePos.set(position).move(direction);
                 if (!bulkSectionAccess.getBlockState(sidePos).getFluidState().isEmpty()) {
                     return;
@@ -173,19 +176,19 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
             position.move(Direction.UP);
 
             if (currentState.hasBlockEntity()) {
-                world.getChunk(position).removeBlockEntity(position);
+                level.getChunk(position).removeBlockEntity(position);
             }
 
             if (!belowState.isAir() && belowState.getFluidState().isEmpty() && belowState.blocksMotion()) {
                 bulkSectionAccess.setBlockState(position, BzBlocks.PILE_OF_POLLEN.get().defaultBlockState().setValue(PileOfPollen.LAYERS, (int)Math.max(Math.min((noise + 1D) * 3D, 8), 1)), false);
-                world.scheduleTick(position, BzBlocks.PILE_OF_POLLEN.get(), 0);
+                level.scheduleTick(position, BzBlocks.PILE_OF_POLLEN.get(), 0);
 
                 int carveHeight = 2;
                 for (int i = 0; i < carveHeight; i++) {
                     position.move(Direction.UP);
 
                     // cannot carve next to fluids
-                    for (Direction direction : Direction.values()) {
+                    for (Direction direction : Direction.Plane.HORIZONTAL) {
                         sidePos.set(position).move(direction);
                         if (!bulkSectionAccess.getBlockState(sidePos).getFluidState().isEmpty()) {
                             return;
@@ -194,7 +197,7 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
 
                     BlockState stateToReplace = bulkSectionAccess.getBlockState(position);
                     if (stateToReplace.hasBlockEntity()) {
-                        world.getChunk(position).removeBlockEntity(position);
+                        level.getChunk(position).removeBlockEntity(position);
                     }
 
                     bulkSectionAccess.setBlockState(position, Blocks.CAVE_AIR.defaultBlockState(), false);
