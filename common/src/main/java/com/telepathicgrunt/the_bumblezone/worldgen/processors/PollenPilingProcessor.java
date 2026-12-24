@@ -6,6 +6,7 @@ import com.telepathicgrunt.the_bumblezone.blocks.PileOfPollen;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
 import com.telepathicgrunt.the_bumblezone.modinit.BzProcessors;
 import com.telepathicgrunt.the_bumblezone.utils.GeneralUtils;
+import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +32,6 @@ public class PollenPilingProcessor extends StructureProcessor {
     private final float yScale;
     private final boolean pollenReplaceSolids;
     protected long seed;
-    private OpenSimplex2F noiseGenerator = null;
 
     public PollenPilingProcessor(float xzScale, float yScale, boolean pollenReplaceSolids) {
         this.xzScale = xzScale;
@@ -40,8 +40,7 @@ public class PollenPilingProcessor extends StructureProcessor {
     }
 
     public void setSeed(long seed) {
-        if (this.seed != seed || noiseGenerator == null) {
-            noiseGenerator = new OpenSimplex2F(seed);
+        if (this.seed != seed) {
             this.seed = seed;
         }
     }
@@ -81,7 +80,11 @@ public class PollenPilingProcessor extends StructureProcessor {
                 }
             }
 
-            double noiseVal = noiseGenerator.noise3_Classic(worldPos.getX() * xzScale, worldPos.getY() * yScale, worldPos.getZ() * xzScale);
+            double noiseVal = OpenSimplex2.noise3_ImproveXZ(
+                    this.seed,
+                    worldPos.getX() * xzScale,
+                    worldPos.getY() * yScale,
+                    worldPos.getZ() * xzScale);
             int layerHeight = Math.max(0, (int) (((noiseVal / 2D) + 0.5D) * 2.5D));
             layerHeight = Math.min(8, layerHeight + structureState.getValue(PileOfPollen.LAYERS));
             structureBlockInfoToReturn = new StructureTemplate.StructureBlockInfo(worldPos, structureState.setValue(PileOfPollen.LAYERS, layerHeight), structureBlockInfoToReturn.nbt());
