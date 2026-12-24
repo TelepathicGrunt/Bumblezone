@@ -6,7 +6,6 @@ import com.telepathicgrunt.the_bumblezone.mixin.world.WorldGenRegionAccessor;
 import com.telepathicgrunt.the_bumblezone.modinit.BzBlocks;
 import com.telepathicgrunt.the_bumblezone.modinit.BzFluids;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
-import com.telepathicgrunt.the_bumblezone.utils.GeneralUtils;
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2CachedColumnNoise;
 import com.telepathicgrunt.the_bumblezone.utils.UnsafeBulkSectionAccess;
 import net.minecraft.core.BlockPos;
@@ -30,8 +29,6 @@ import java.util.List;
 
 
 public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
-    //https://github.com/Deadrik/TFC2
-
     protected long seed;
     protected static OpenSimplex2CachedColumnNoise noiseGen;
     protected static OpenSimplex2CachedColumnNoise noiseGen2;
