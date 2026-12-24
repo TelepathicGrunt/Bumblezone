@@ -1,4 +1,4 @@
-### **(V.7.20.3 Changes) (1.21.1 Minecraft)**
+### **(V.7.20.4 Changes) (1.21.1 Minecraft)**
 
 #### Worldgen:
 Switched to using OpenSimplex2 instead of OpenSimplex2F for various worldgen stuff in Bumblezone for a tiny bit more speed.
