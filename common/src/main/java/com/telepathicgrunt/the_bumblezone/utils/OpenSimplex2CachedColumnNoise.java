@@ -10,37 +10,38 @@ package com.telepathicgrunt.the_bumblezone.utils;
  * Works great with conditional noise layer skipping!
  *
  * Uses "Improve XZ Planes" domain rotation to reduce subtle diagonal patterns.
+ * ... and also to simplify the implementation.
  *
  * Not recommended for 2D noise where X and Y are both horizontal, as there is some bias.
  * I may later release noise better suited to this purpose.
  *
  * @author K.jpg
  */
+
 public class OpenSimplex2CachedColumnNoise {
 
     private static final double ROOT3 = 1.7320508075688772;
     private static final double ROOT3OVER3 = 0.577350269189626;
 
-    private static final int PERMUTATION_TABLE_SIZE_EXPONENT = 8;
+    private static final long PRIME_X = 0x5205402B9270C86FL;
+    private static final long PRIME_Y = 0x598CD327003817B5L;
+    private static final long PRIME_Z = 0x5BCC226E9FA0BACBL;
+    private static final long HASH_MULTIPLIER = 0x53A3F72DEEC546F5L;
+    private static final long SEED_FLIP_3D = -0x52D547B2E96ED629L;
 
-    private static final int PSIZE = 1 << PERMUTATION_TABLE_SIZE_EXPONENT;
-    private static final int PMASK = PSIZE - 1;
+    private static final int N_GRADIENTS_3D_BASE_EXPONENT = 4;
+    private static final int N_GRADIENTS_3D_MULTIPLIER = 3;
+    private static final int N_GRADIENTS_3D_MULTIPLIER_COVERAGE_EXPONENT = 2;
+    private static final int GRADIENTS_3D_BITS_CONSIDERED = 31 - N_GRADIENTS_3D_MULTIPLIER_COVERAGE_EXPONENT;
+    private static final int GRADIENTS_3D_HASH_MASK = (1 << GRADIENTS_3D_BITS_CONSIDERED) - 1;
+    private static final int GRADIENT_VECTOR_3D_LENGTH_PADDED_EXPONENT = 2;
+    private static final int GRADIENTS_3D_BIT_SHIFT = GRADIENTS_3D_BITS_CONSIDERED - N_GRADIENTS_3D_BASE_EXPONENT - GRADIENT_VECTOR_3D_LENGTH_PADDED_EXPONENT;
+    private static final int GRADIENTS_3D_SELECTION_MASK = ((1 << (N_GRADIENTS_3D_BASE_EXPONENT + N_GRADIENTS_3D_MULTIPLIER_COVERAGE_EXPONENT)) - 1) << GRADIENT_VECTOR_3D_LENGTH_PADDED_EXPONENT;
 
-    private final short[] perm;
+    private final long seed;
 
     public OpenSimplex2CachedColumnNoise(long seed) {
-        perm = new short[PSIZE];
-        short[] source = new short[PSIZE];
-        for (short i = 0; i < PSIZE; i++)
-            source[i] = i;
-        for (int i = PSIZE - 1; i >= 0; i--) {
-            seed = seed * 6364136223846793005L + 1442695040888963407L;
-            int r = (int)((seed + 31) % (i + 1));
-            if (r < 0)
-                r += (i + 1);
-            perm[i] = source[r];
-            source[r] = source[i];
-        }
+        this.seed = seed;
     }
 
     public ColumnGenerator columnGenerator() {
@@ -85,6 +86,7 @@ public class OpenSimplex2CachedColumnNoise {
 
                 // Grid base and bounds
                 int xrb = fastRound(xr), yrb = fastRound(yr), zrb = fastRound(zr);
+                long xrbp = xrb * PRIME_X, yrbp = yrb * PRIME_Y, zrbp = zrb * PRIME_Z;
                 double xri = xr - xrb, yri = yr - yrb, zri = zr - zrb;
 
                 // -1 if positive, 1 if negative
@@ -97,6 +99,7 @@ public class OpenSimplex2CachedColumnNoise {
                 double ayri = yNSign * -yri;
                 double azri = zNSign * -zri;
 
+                long seedHere = seed;
                 for (int l = 0; ; l++)
                 {
                     // Get delta x and z in world-space coordinates away from grid base.
@@ -108,7 +111,7 @@ public class OpenSimplex2CachedColumnNoise {
                     double yi0 = (xri + zri) * ROOT3OVER3 + (yri * ROOT3OVER3);
 
                     // Closest vertex on this half-grid
-                    int gi = gradIndex(xrb, yrb, zrb);
+                    int gi = gradIndex(seedHere, xrbp, yrbp, zrbp);
 
                     // Its gradient and falloff data
                     g0b = RGRADIENTS_3D[gi | 0] * xi0 + RGRADIENTS_3D[gi | 1] * zi0; g0v = RGRADIENTS_3D[gi | 2];
@@ -117,7 +120,7 @@ public class OpenSimplex2CachedColumnNoise {
 
                     // Find second-closest vertex
                     if (axri >= ayri && axri >= azri) {
-                        gi = gradIndex(xrb - xNSign, yrb, zrb);
+                        gi = gradIndex(seedHere, xrbp - xNSign * PRIME_X, yrbp, zrbp);
 
                         // Position of this vertex, in world-space coordinates
                         double xi = xi0 + xNSign * 0.788675134594813, zi = zi0 + xNSign * -0.211324865405187, yi = yi0 + xNSign * ROOT3OVER3;
@@ -134,14 +137,14 @@ public class OpenSimplex2CachedColumnNoise {
                         // We'll resolve that later.
                         localMinY = y - (ROOT3 / 2) * (yri + zri);
                     } else if (ayri > axri && ayri >= azri) {
-                        gi = gradIndex(xrb, yrb - yNSign, zrb);
+                        gi = gradIndex(seedHere, xrbp, yrbp - yNSign * PRIME_Y, zrbp);
                         double xi = xi0 + yNSign * -ROOT3OVER3, zi = zi0 + yNSign * -ROOT3OVER3, yi = yi0 + yNSign * ROOT3OVER3;
                         g1b = RGRADIENTS_3D[gi | 0] * xi + RGRADIENTS_3D[gi | 1] * zi; g1v = RGRADIENTS_3D[gi | 2];
                         xzFalloff1 = 0.6 - xi * xi - zi * zi;
                         y1 = y - yi;
                         localMinY = y - (ROOT3 / 2) * (xri + zri);
                     } else {
-                        gi = gradIndex(xrb, yrb, zrb - zNSign);
+                        gi = gradIndex(seedHere, xrbp, yrbp, zrbp - zNSign * PRIME_Z);
                         double xi = xi0 + zNSign * -0.211324865405187, zi = zi0 + zNSign * 0.788675134594813, yi = yi0 + zNSign * ROOT3OVER3;
                         g1b = RGRADIENTS_3D[gi | 0] * xi + RGRADIENTS_3D[gi | 1] * zi; g1v = RGRADIENTS_3D[gi | 2];
                         xzFalloff1 = 0.6 - xi * xi - zi * zi;
@@ -158,9 +161,10 @@ public class OpenSimplex2CachedColumnNoise {
                     xri = xNSign * axri;
                     yri = yNSign * ayri;
                     zri = zNSign * azri;
-                    xrb -= (xNSign >> 1) - (PSIZE / 2);
-                    yrb -= (yNSign >> 1) - (PSIZE / 2);
-                    zrb -= (zNSign >> 1) - (PSIZE / 2);
+                    xrbp += (xNSign >> 1) & PRIME_X;
+                    yrbp += (yNSign >> 1) & PRIME_Y;
+                    zrbp += (zNSign >> 1) & PRIME_Z;
+                    seedHere ^= SEED_FLIP_3D;
                     xNSign = -xNSign;
                     yNSign = -yNSign;
                     zNSign = -zNSign;
@@ -227,30 +231,70 @@ public class OpenSimplex2CachedColumnNoise {
         return (int)(x >= 0 ? x + 0.5 : x - 0.5);
     }
 
-    private int gradIndex(int xrv, int yrv, int zrv) {
-        return perm[perm[perm[xrv & PMASK] ^ (yrv & PMASK)] ^ (zrv & PMASK)] & 0xFC;
+    private int gradIndex(long seed, long xrvp, long yrvp, long zrvp) {
+        long hash = (seed ^ xrvp) ^ (yrvp ^ zrvp);
+        hash *= HASH_MULTIPLIER;
+        hash ^= hash >> (64 - GRADIENTS_3D_BITS_CONSIDERED);
+
+        int index = (int)hash & GRADIENTS_3D_HASH_MASK;
+        index = (index * N_GRADIENTS_3D_MULTIPLIER) >> GRADIENTS_3D_BIT_SHIFT;
+        index &= GRADIENTS_3D_SELECTION_MASK;
+
+        return index;
     }
 
     private static final double[] RGRADIENTS_3D = {
-            0, 1, 1, 0,  0,-1, 1, 0,  0, 1,-1, 0,  0,-1,-1, 0,
-            1, 0, 1, 0, -1, 0, 1, 0,  1, 0,-1, 0, -1, 0,-1, 0,
-            1, 1, 0, 0, -1, 1, 0, 0,  1,-1, 0, 0, -1,-1, 0, 0,
-            0, 1, 1, 0,  0,-1, 1, 0,  0, 1,-1, 0,  0,-1,-1, 0,
-            1, 0, 1, 0, -1, 0, 1, 0,  1, 0,-1, 0, -1, 0,-1, 0,
-            1, 1, 0, 0, -1, 1, 0, 0,  1,-1, 0, 0, -1,-1, 0, 0,
-            0, 1, 1, 0,  0,-1, 1, 0,  0, 1,-1, 0,  0,-1,-1, 0,
-            1, 0, 1, 0, -1, 0, 1, 0,  1, 0,-1, 0, -1, 0,-1, 0,
-            1, 1, 0, 0, -1, 1, 0, 0,  1,-1, 0, 0, -1,-1, 0, 0,
-            0, 1, 1, 0,  0,-1, 1, 0,  0, 1,-1, 0,  0,-1,-1, 0,
-            1, 0, 1, 0, -1, 0, 1, 0,  1, 0,-1, 0, -1, 0,-1, 0,
-            1, 1, 0, 0, -1, 1, 0, 0,  1,-1, 0, 0, -1,-1, 0, 0,
-            0, 1, 1, 0,  0,-1, 1, 0,  0, 1,-1, 0,  0,-1,-1, 0,
-            1, 0, 1, 0, -1, 0, 1, 0,  1, 0,-1, 0, -1, 0,-1, 0,
-            1, 1, 0, 0, -1, 1, 0, 0,  1,-1, 0, 0, -1,-1, 0, 0,
-            1, 1, 0, 0,  0,-1, 1, 0, -1, 1, 0, 0,  0,-1,-1, 0
+            2.22474487139,       2.22474487139,      -1.0,                 0.0f,
+            2.22474487139,       2.22474487139,       1.0,                 0.0f,
+            3.0862664687972017,  1.1721513422464978,  0.0,                 0.0f,
+            1.1721513422464978,  3.0862664687972017,  0.0,                 0.0f,
+            -2.22474487139,       2.22474487139,      -1.0,                 0.0f,
+            -2.22474487139,       2.22474487139,       1.0,                 0.0f,
+            -1.1721513422464978,  3.0862664687972017,  0.0,                 0.0f,
+            -3.0862664687972017,  1.1721513422464978,  0.0,                 0.0f,
+            -1.0,                -2.22474487139,      -2.22474487139,       0.0f,
+            1.0,                -2.22474487139,      -2.22474487139,       0.0f,
+            0.0,                -3.0862664687972017, -1.1721513422464978,  0.0f,
+            0.0,                -1.1721513422464978, -3.0862664687972017,  0.0f,
+            -1.0,                -2.22474487139,       2.22474487139,       0.0f,
+            1.0,                -2.22474487139,       2.22474487139,       0.0f,
+            0.0,                -1.1721513422464978,  3.0862664687972017,  0.0f,
+            0.0,                -3.0862664687972017,  1.1721513422464978,  0.0f,
+            -2.22474487139,      -2.22474487139,      -1.0,                 0.0f,
+            -2.22474487139,      -2.22474487139,       1.0,                 0.0f,
+            -3.0862664687972017, -1.1721513422464978,  0.0,                 0.0f,
+            -1.1721513422464978, -3.0862664687972017,  0.0,                 0.0f,
+            -2.22474487139,      -1.0,                -2.22474487139,       0.0f,
+            -2.22474487139,       1.0,                -2.22474487139,       0.0f,
+            -1.1721513422464978,  0.0,                -3.0862664687972017,  0.0f,
+            -3.0862664687972017,  0.0,                -1.1721513422464978,  0.0f,
+            -2.22474487139,      -1.0,                 2.22474487139,       0.0f,
+            -2.22474487139,       1.0,                 2.22474487139,       0.0f,
+            -3.0862664687972017,  0.0,                 1.1721513422464978,  0.0f,
+            -1.1721513422464978,  0.0,                 3.0862664687972017,  0.0f,
+            -1.0,                 2.22474487139,      -2.22474487139,       0.0f,
+            1.0,                 2.22474487139,      -2.22474487139,       0.0f,
+            0.0,                 1.1721513422464978, -3.0862664687972017,  0.0f,
+            0.0,                 3.0862664687972017, -1.1721513422464978,  0.0f,
+            -1.0,                 2.22474487139,       2.22474487139,       0.0f,
+            1.0,                 2.22474487139,       2.22474487139,       0.0f,
+            0.0,                 3.0862664687972017,  1.1721513422464978,  0.0f,
+            0.0,                 1.1721513422464978,  3.0862664687972017,  0.0f,
+            2.22474487139,      -2.22474487139,      -1.0,                 0.0f,
+            2.22474487139,      -2.22474487139,       1.0,                 0.0f,
+            1.1721513422464978, -3.0862664687972017,  0.0,                 0.0f,
+            3.0862664687972017, -1.1721513422464978,  0.0,                 0.0f,
+            2.22474487139,      -1.0,                -2.22474487139,       0.0f,
+            2.22474487139,       1.0,                -2.22474487139,       0.0f,
+            3.0862664687972017,  0.0,                -1.1721513422464978,  0.0f,
+            1.1721513422464978,  0.0,                -3.0862664687972017,  0.0f,
+            2.22474487139,      -1.0,                 2.22474487139,       0.0f,
+            2.22474487139,       1.0,                 2.22474487139,       0.0f,
+            1.1721513422464978,  0.0,                 3.0862664687972017,  0.0f,
+            3.0862664687972017,  0.0,                 1.1721513422464978,  0.0f
     };
 
-    private static final double NORMALIZING_MULTIPLIER_3D = 32.69428253173828125;
+    private static final double NORMALIZING_DIVISOR_3D = 0.07969837668935331;
     static {
         for (int i = 0; i < RGRADIENTS_3D.length; i += 4) {
             double gx = RGRADIENTS_3D[i | 0];
@@ -260,9 +304,9 @@ public class OpenSimplex2CachedColumnNoise {
             // Rotate and apply noise normalizing constant
             // Store as XZY so X and Z are next to each other when we read them at the same time.
             double s2 = (gx + gz) * -0.211324865405187 + gy * 0.577350269189626;
-            RGRADIENTS_3D[i | 0] = (gx + s2) * NORMALIZING_MULTIPLIER_3D;
-            RGRADIENTS_3D[i | 1] = (gz + s2) * NORMALIZING_MULTIPLIER_3D;
-            RGRADIENTS_3D[i | 2] = (gy - gx - gz) * (ROOT3OVER3 * NORMALIZING_MULTIPLIER_3D);
+            RGRADIENTS_3D[i | 0] = (gx + s2) / NORMALIZING_DIVISOR_3D;
+            RGRADIENTS_3D[i | 1] = (gz + s2) / NORMALIZING_DIVISOR_3D;
+            RGRADIENTS_3D[i | 2] = (gy - gx - gz) * (ROOT3OVER3 / NORMALIZING_DIVISOR_3D);
         }
     }
 
