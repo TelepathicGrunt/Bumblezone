@@ -9,6 +9,10 @@ Added new models and textures so Bumblezone armors appear correctly on baby mobs
 #### Worldgen:
 Switched to using OpenSimplex2 instead of OpenSimplex2F for various worldgen stuff in Bumblezone for a tiny bit more speed.
 
+Caves adjusted to carve more and thus be more likely to be interconnected rather than broken up.
+
+Pollinated Caves now place Sugar Water under dimension sea level
+
 #### Mod Compat:
 (Fabric): Fixed crash with Twilight Forest Chain Block item projectile
 
