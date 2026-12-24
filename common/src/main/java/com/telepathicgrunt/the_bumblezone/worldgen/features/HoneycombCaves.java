@@ -110,7 +110,7 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
 
                     double noise1 = columnGenerator1.getForY(mutableBlockPos.getY() * 0.038D);
 
-                    if (Math.abs(noise1) >= 0.045D) {
+                    if (Math.abs(noise1) >= 0.1D) {
                         y = ySkipping(y, Math.abs(noise1));
                         continue;
                     }
@@ -119,7 +119,7 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
 
                     double finalNoise = noise1 * noise1 + noise2 * noise2;
 
-                    if (finalNoise < 0.005f) {
+                    if (finalNoise < 0.008f) {
                         hexagon(level, bulkSectionAccess, context.chunkGenerator(), mutableBlockPos, context.random(), noise1, moddedCaveEdgeBlocks);
                     }
                     else y = ySkipping(y, finalNoise);
@@ -139,22 +139,22 @@ public class HoneycombCaves extends Feature<NoneFeatureConfiguration> {
         else if (noise1 >= 0.75) {
             y += 7;
         }
-        else if (noise1 >= 0.65) {
+        else if (noise1 >= 0.7) {
             y += 6;
         }
-        else if (noise1 >= 0.55) {
+        else if (noise1 >= 0.65) {
             y += 5;
         }
-        else if (noise1 >= 0.52) {
+        else if (noise1 >= 0.6) {
             y += 4;
         }
-        else if (noise1 >= 0.49) {
+        else if (noise1 >= 0.55) {
             y += 3;
         }
-        else if (noise1 >= 0.47) {
+        else if (noise1 >= 0.5) {
             y += 2;
         }
-        else if (noise1 >= 0.45) {
+        else if (noise1 >= 0.4) {
             y += 1;
         }
         return y;
