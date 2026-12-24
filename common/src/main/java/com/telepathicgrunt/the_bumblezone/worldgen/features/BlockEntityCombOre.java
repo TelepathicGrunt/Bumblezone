@@ -8,10 +8,8 @@ import com.telepathicgrunt.the_bumblezone.utils.OptionalBoolean;
 import com.telepathicgrunt.the_bumblezone.worldgen.features.configs.NbtOreConfiguration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -25,7 +23,6 @@ import net.minecraft.world.level.storage.TagValueInput;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 
 public class BlockEntityCombOre extends Feature<NbtOreConfiguration> {

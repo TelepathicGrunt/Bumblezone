@@ -1,7 +1,6 @@
 package com.telepathicgrunt.the_bumblezone.worldgen.surfacerules;
 
 import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2;
-import com.telepathicgrunt.the_bumblezone.utils.OpenSimplex2F;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
