@@ -116,7 +116,7 @@ public class PollinatedCaves extends Feature<NoneFeatureConfiguration> {
                     finalNoise = (noise1 * noise1) + (noise2 * noise2) + heightPressure;
 
                     if (finalNoise < 0.05f) {
-                        carve(level, bulkSectionAccess, mutableBlockPos, finalNoise, noise1);
+                        carve(level, context.chunkGenerator(), bulkSectionAccess, mutableBlockPos, finalNoise, noise1);
                     }
                     else if (finalNoise >= 0.6) {
                         y += 6;
