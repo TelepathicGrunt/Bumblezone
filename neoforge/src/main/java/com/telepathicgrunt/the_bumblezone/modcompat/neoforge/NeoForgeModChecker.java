@@ -101,7 +101,7 @@ public class NeoForgeModChecker {
 
 
         try {
-            if (FMLEnvironment.dist.isClient()) {
+            if (FMLEnvironment.getDist().isClient()) {
                 modid = "curios";
                 loadupModCompat(modid, () -> new CuriosClientCompat());
             }
