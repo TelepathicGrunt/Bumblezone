@@ -1,9 +1,9 @@
 ### **(V.7.20.5 Changes) (1.21.1 Minecraft)**
 
 #### Mod Compat:
-Curios Head slot now shows up automatically with Bumblezone on.
+(NeoForge): Curios Head slot now shows up automatically with Bumblezone on.
 
-Fixed Flower Headwear not rendering when in Curios Head slot.
+(NeoForge): Fixed Flower Headwear not rendering when in Curios Head slot.
 
 
 ### **(V.7.20.4 Changes) (1.21.1 Minecraft)**
