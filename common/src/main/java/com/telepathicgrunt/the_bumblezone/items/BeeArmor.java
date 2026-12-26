@@ -1,9 +1,11 @@
 package com.telepathicgrunt.the_bumblezone.items;
 
+import com.telepathicgrunt.the_bumblezone.Bumblezone;
 import com.telepathicgrunt.the_bumblezone.modcompat.BackpackedCompat;
 import com.telepathicgrunt.the_bumblezone.modcompat.ModChecker;
 import com.telepathicgrunt.the_bumblezone.modcompat.ModCompat;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -13,11 +15,19 @@ import net.minecraft.world.item.ItemStack;
 public abstract class BeeArmor extends BzArmor {
     private final int variant;
     private final boolean transTexture;
+    private final Identifier armorTexture;
+    private final Identifier armorTextureBaby;
+    private final Identifier armorTextureTrans;
+    private final Identifier armorTextureTransBaby;
 
     public BeeArmor(Properties properties, int variant, boolean transTexture) {
         super(properties);
         this.variant = variant;
         this.transTexture = transTexture;
+        armorTexture = Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/bee_material_layer_" + variant + ".png");
+        armorTextureBaby = Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/bee_baby_material_layer_" + variant + ".png");
+        armorTextureTrans = Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/trans_bee_material_layer_" + variant + ".png");
+        armorTextureTransBaby = Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/trans_bee_baby_material_layer_" + variant + ".png");
     }
 
     public boolean hasTransTexture() {
@@ -26,6 +36,14 @@ public abstract class BeeArmor extends BzArmor {
 
     public int getVariant() {
         return variant;
+    }
+
+    public Identifier getArmorTexture() {
+        return hasTransTexture() ? armorTextureTrans : armorTexture;
+    }
+
+    public Identifier getArmorTextureBaby() {
+        return hasTransTexture() ? armorTextureTransBaby : armorTextureBaby;
     }
 
     public static int getBeeThemedWearablesCount(Entity entity) {

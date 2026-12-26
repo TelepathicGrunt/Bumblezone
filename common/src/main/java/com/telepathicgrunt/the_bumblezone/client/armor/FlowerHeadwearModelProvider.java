@@ -17,9 +17,11 @@ public class FlowerHeadwearModelProvider implements ArmorModelProvider {
     private FlowerHeadwearModel cachedModel;
     private FlowerHeadwearModel cachedBabyModel;
 
+    private static final Identifier ARMOR_TEXTURE = Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/flower_headwear_layer.png");
+
     @Override
     public Identifier getArmorTexture(ItemStack stack, boolean isBaby) {
-        return Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/flower_headwear_layer.png");
+        return ARMOR_TEXTURE;
     }
 
     @Override

@@ -143,9 +143,10 @@ public class BeeArmorModel extends HumanoidModel<HumanoidRenderState> {
         PartDefinition root = mesh.getRoot();
         setupBlankBodyDefaults(root);
 
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 21).addBox(-4.5F, 4.0F, -2.5F, 9.0F, 8.0F, 5.0F, new CubeDeformation(0))
-                .texOffs(32, 66).addBox(-3.5F, 2.0F, -2.5F, 7.0F, 2.0F, 5.0F, new CubeDeformation(0))
-                .texOffs(0, 82).addBox(-2.5F, 0, -2.5F, 5.0F, 2.0F, 5.0F, new CubeDeformation(0)), PartPose.offset(0, 0.25F, 0));
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 21).addBox(-4.5F, 3.8F, -2.5F, 9.0F, 8.0F, 5.0F, new CubeDeformation(0))
+                .texOffs(32, 66).addBox(-3.5F, 1.8F, -2.5F, 7.0F, 2.0F, 5.0F, new CubeDeformation(0))
+                .texOffs(0, 82).addBox(-2.5F, -0.2F, -2.5F, 5.0F, 2.0F, 5.0F, new CubeDeformation(-0.01F, 0, 0)), PartPose.offset(0, 0.25F, 0));
 
         body.addOrReplaceChild("stinger_r1", CubeListBuilder.create().texOffs(36, 82).addBox(-1.0F, 6.5F, -9.25F, 2.0F, 5.0F, 0, new CubeDeformation(0)), PartPose.offsetAndRotation(0, 0, 0, 1.0908F, 0, 0));
 
@@ -185,7 +186,7 @@ public class BeeArmorModel extends HumanoidModel<HumanoidRenderState> {
         PartDefinition root = mesh.getRoot();
         setupBlankBodyDefaults(root);
 
-        root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(40, 55).addBox(-4.5F, 8.06F, -2.5F, 9.0F, 4.0F, 5.0F, new CubeDeformation(0.05F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+        root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(40, 55).addBox(-4.5F, 8F, -2.5F, 9.0F, 4.0F, 5.0F, new CubeDeformation(0.05F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
         PartDefinition right_leg_main = root.addOrReplaceChild("right_leg", CubeListBuilder.create().addBox(0, 0, 0, 0, 0, 0, new CubeDeformation(0).extend(-0.1F)), PartPose.offset(-1.9F, 12.0F, 0));
         PartDefinition right_leg = right_leg_main.addOrReplaceChild("true_right_leg", CubeListBuilder.create().texOffs(20, 37).addBox(-2.75F, 0, -2.5F, 5.0F, 8.0F, 5.0F, new CubeDeformation(0)), PartPose.offset(0, 0, 0));
@@ -240,7 +241,7 @@ public class BeeArmorModel extends HumanoidModel<HumanoidRenderState> {
         PartDefinition root = mesh.getRoot();
         setupBlankBodyDefaults(root);
 
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 19).addBox(-4.5F, 0, -2.5F, 9.0F, 12.0F, 5.0F, new CubeDeformation(0)), PartPose.offset(0, 0.25F, 0));
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 19).addBox(-4.5F, -0.25F, -2.5F, 9.0F, 12.0F, 5.0F, new CubeDeformation(0)), PartPose.offset(0, 0.25F, 0));
 
         body.addOrReplaceChild("stinger_r1", CubeListBuilder.create().texOffs(36, 82).addBox(-0.5F, 0.5F, 0.75F, 1.0F, 5.0F, 0, new CubeDeformation(0)), PartPose.offsetAndRotation(0, 12.0F, 0, 1.5708F, 0, 0));
 

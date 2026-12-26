@@ -18,93 +18,91 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 public class BeeArmorModelProvider implements ArmorModelProvider {
 
-    private BeeArmorModel cachedModel;
-    private BeeBabyArmorModel cachedBabyModel;
-    private int variant;
+    private final ConcurrentHashMap<Integer, BeeArmorModel> cachedModels = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Integer, BeeBabyArmorModel> cachedBabyModels = new ConcurrentHashMap<>();
 
     @Override
     public Identifier getArmorTexture(ItemStack stack, boolean isBaby) {
-        if (isBaby) {
-            if (stack.getItem() instanceof BeeArmor beeArmor && beeArmor.hasTransTexture()) {
-                return Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/trans_bee_baby_material_layer_" + variant + ".png");
+        if (stack.getItem() instanceof BeeArmor beeArmor) {
+            if (isBaby) {
+                return beeArmor.getArmorTextureBaby();
             }
             else {
-                return Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/bee_baby_material_layer_" + variant + ".png");
+                return beeArmor.getArmorTexture();
             }
         }
-        else
-        {
-            if (stack.getItem() instanceof BeeArmor beeArmor && beeArmor.hasTransTexture()) {
-                return Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/trans_bee_material_layer_" + variant + ".png");
-            }
-            else {
-                return Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/bee_material_layer_" + variant + ".png");
-            }
-        }
+
+        // Default
+        return Identifier.fromNamespaceAndPath(Bumblezone.MODID, "textures/models/armor/bee_material_layer_1.png");
     }
 
     @Override
     public  @Nullable HumanoidModel<? super HumanoidRenderState> getModel(ItemStack stack, @Nullable EquipmentSlot equipmentSlot, HumanoidModel<? super HumanoidRenderState> original, boolean isBaby) {
-        if (isBaby) {
-            if (this.cachedBabyModel == null || (stack.getItem() instanceof BeeArmor beeArmor && variant != beeArmor.getVariant())) {
+        if (stack.getItem() instanceof BeeArmor beeArmor) {
+            int variant = beeArmor.getVariant();
+            if (isBaby) {
+                BeeBabyArmorModel cachedBabyModel = this.cachedBabyModels.get(variant);
+                if (cachedBabyModel == null) {
+                    int layerIndex = getLayerIndex(stack, equipmentSlot);
+                    if (layerIndex == -1) {
+                        return null;
+                    }
 
-                int layerIndex = getLayerIndex(stack, equipmentSlot);
-                if (layerIndex == -1) {
-                    return null;
-                }
-
-                ModelPart layer = null;
-                if (stack.getItem() instanceof BeeArmor beeArmor) {
-                    int newVariant = beeArmor.getVariant();
-                    if (newVariant == 1) {
+                    ModelPart layer = null;
+                    if (variant == 1) {
                         layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeBabyArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(layerIndex));
                     }
-                    else if (newVariant == 2) {
+                    else if (variant == 2) {
                         layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeBabyArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(layerIndex));
                     }
-                    this.variant = newVariant;
-                }
 
-                if (layer == null) {
-                    layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeBabyArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(layerIndex));
-                }
+                    if (layer == null) {
+                        layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeBabyArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(layerIndex));
+                    }
 
-                this.cachedBabyModel = new BeeBabyArmorModel(layer);
+                    BeeBabyArmorModel newModel = new BeeBabyArmorModel(layer);
+                    this.cachedBabyModels.put(variant, newModel);
+                    return newModel;
+                }
+                return cachedBabyModel;
             }
-            return this.cachedBabyModel;
+            else {
+                BeeArmorModel cachedModel = this.cachedModels.get(variant);
+                if (cachedModel == null) {
+                    int layerIndex = getLayerIndex(stack, equipmentSlot);
+                    if (layerIndex == -1) {
+                        return null;
+                    }
+
+                    ModelPart layer = null;
+                    if (variant == 1) {
+                        layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(layerIndex));
+                    }
+                    else if (variant == 2) {
+                        layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(layerIndex));
+                    }
+
+                    if (layer == null) {
+                        layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(layerIndex));
+                    }
+
+                    BeeArmorModel newModel = new BeeArmorModel(layer);
+                    this.cachedModels.put(variant, newModel);
+                    return newModel;
+                }
+
+                return cachedModel;
+            }
         }
 
-        if (this.cachedModel == null || (stack.getItem() instanceof BeeArmor beeArmor && variant != beeArmor.getVariant())) {
-
-            int layerIndex = getLayerIndex(stack, equipmentSlot);
-            if (layerIndex == -1) {
-                return null;
-            }
-
-            ModelPart layer = null;
-            if (stack.getItem() instanceof BeeArmor beeArmor) {
-                int newVariant = beeArmor.getVariant();
-                if (newVariant == 1) {
-                    layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(layerIndex));
-                }
-                else if (newVariant == 2) {
-                    layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeArmorModel.VARIANT_2_ARMOR_LAYER_LOCATIONS.get(layerIndex));
-                }
-                this.variant = newVariant;
-            }
-
-            if (layer == null) {
-                layer = Minecraft.getInstance().getEntityModels().bakeLayer(BeeArmorModel.VARIANT_1_ARMOR_LAYER_LOCATIONS.get(layerIndex));
-            }
-
-            this.cachedModel = new BeeArmorModel(layer);
-        }
-        return this.cachedModel;
+        return original;
     }
 
-    private static int getLayerIndex(ItemStack stack, @org.jspecify.annotations.Nullable EquipmentSlot equipmentSlot) {
+    private static int getLayerIndex(ItemStack stack, @Nullable EquipmentSlot equipmentSlot) {
         int layerIndex = -1;
         switch (equipmentSlot) {
             case HEAD -> layerIndex = 0;
