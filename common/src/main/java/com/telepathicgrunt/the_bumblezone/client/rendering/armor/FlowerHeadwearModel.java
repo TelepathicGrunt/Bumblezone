@@ -20,33 +20,31 @@ import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
 
 public class FlowerHeadwearModel extends HumanoidModel<LivingEntity> {
 
     public static final ModelLayerLocation FLOWER_HEADWEAR_LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Bumblezone.MODID, "flower_headwear"), "flower_headwear");
 
-    protected final EquipmentSlot slot;
-    public LivingEntity entityLiving;
+    public ItemStack stack;
 
-    public FlowerHeadwearModel(ModelPart part, EquipmentSlot slot, LivingEntity livingEntity) {
+    public FlowerHeadwearModel(ModelPart part, ItemStack stack) {
         super(part);
-        this.slot = slot;
-        this.entityLiving = livingEntity;
+        this.stack = stack;
     }
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int light, int overlay, int packedColor) {
         setAllVisible(false);
 
-        if (slot == EquipmentSlot.HEAD && this.entityLiving != null) {
+        if (stack != null && stack.getItem() != Items.AIR) {
             head.visible = true;
             hat.visible = true;
 
             int red;
             int green;
             int blue;
-            ItemStack stack = this.entityLiving.getItemBySlot(slot);
             if (stack.getItem() instanceof FlowerHeadwearHelmet) {
                 int color = DyedItemColor.getOrDefault(stack, FlowerHeadwearColoring.DEFAULT_COLOR);
                 red = GeneralUtils.getRed(color);
