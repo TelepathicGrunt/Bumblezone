@@ -150,7 +150,7 @@ dependencies {
     //modRuntimeOnly("me.shedaniel.cloth:cloth-config-forge:${project.cloth_config}")
     //modRuntimeOnly("dev.architectury:architectury-forge:${project.architectury}")
     //modRuntimeOnly("curse.maven:travelersbackpacks-321117:${project.travelersbackpacks_file_id}")
-    //modRuntimeOnly("top.theillusivec4.curios:curios-forge:${project.curios}")
+    modRuntimeOnly("top.theillusivec4.curios:curios-forge:${project.curios}")
 
     // modRuntimeOnly("curse.maven:huge-structure-blocks-474114:4803547")
     // modRuntimeOnly("curse.maven:worldedit-225608:4586218")

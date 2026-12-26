@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public class FlowerHeadwearModel extends HumanoidModel<LivingEntity> {
 
@@ -42,7 +43,7 @@ public class FlowerHeadwearModel extends HumanoidModel<LivingEntity> {
             float red;
             float green;
             float blue;
-            if (stack.getItem() instanceof FlowerHeadwearHelmet && flowerHeadwearHelmet.hasCustomColor(stack)) {
+            if (stack.getItem() instanceof FlowerHeadwearHelmet flowerHeadwearHelmet && flowerHeadwearHelmet.hasCustomColor(stack)) {
                 int color = flowerHeadwearHelmet.getColor(stack);
                 red = GeneralUtils.getRed(color) / 255f;
                 green = GeneralUtils.getGreen(color) / 255f;
