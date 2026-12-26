@@ -3,6 +3,7 @@ package com.telepathicgrunt.the_bumblezone.modcompat.neoforge;
 import com.telepathicgrunt.the_bumblezone.modcompat.ModChecker;
 import com.telepathicgrunt.the_bumblezone.modcompat.neoforge.framedblocks.FramedBlocksCompat;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 import static com.telepathicgrunt.the_bumblezone.modcompat.ModChecker.loadupModCompat;
 import static com.telepathicgrunt.the_bumblezone.modcompat.ModChecker.printErrorToLogs;
@@ -39,7 +40,6 @@ public class NeoForgeModChecker {
     public static void setupModCompat() {
         String modid = "";
         try {
-
             modid = "productivebees";
             loadupModCompat(modid, () -> new ProductiveBeesCompat());
 
@@ -98,6 +98,19 @@ public class NeoForgeModChecker {
             printErrorToLogs("classloading " + modid + " and so, mod compat done afterwards broke");
             e.printStackTrace();
         }
+
+
+        try {
+            if (FMLEnvironment.dist.isClient()) {
+                modid = "curios";
+                loadupModCompat(modid, () -> new CuriosClientCompat());
+            }
+        }
+        catch (Throwable e) {
+            printErrorToLogs("client classloading " + modid + " and so, mod compat done afterwards broke");
+            e.printStackTrace();
+        }
+
         ModChecker.setupModCompat();
     }
 }

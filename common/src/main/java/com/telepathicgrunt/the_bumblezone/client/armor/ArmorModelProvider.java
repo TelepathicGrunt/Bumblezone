@@ -38,10 +38,14 @@ public interface ArmorModelProvider {
             return null;
         }
 
-        if (replacement != original) {
+        if (original == null) {
+            return replacement;
+        }
+        else if (replacement != original) {
             copyPropertiesTo(original, replacement);
             return replacement;
-        } else {
+        }
+        else {
             return original;
         }
     }
