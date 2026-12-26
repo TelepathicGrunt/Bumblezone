@@ -23,9 +23,9 @@ public class FlowerHeadwearModelProvider implements ArmorModelProvider {
     public @NotNull HumanoidModel<?> getModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
         if (this.model == null) {
             ModelPart layer = Minecraft.getInstance().getEntityModels().bakeLayer(FlowerHeadwearModel.FLOWER_HEADWEAR_LAYER_LOCATION);
-            this.model = new FlowerHeadwearModel(layer, slot, entity);
+            this.model = new FlowerHeadwearModel(layer, stack);
         }
-        model.entityLiving = entity;
+        this.model.stack = stack;
         return this.model;
     }
 }

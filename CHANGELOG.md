@@ -1,3 +1,11 @@
+### **(V.7.20.3 Changes) (1.20.1 Minecraft)**
+
+#### Mod Compat:
+Curios Head slot now shows up automatically with Bumblezone on.
+
+Fixed Flower Headwear not rendering when in Curios Head slot.
+
+
 ### **(V.7.20.2 Changes) (1.20.1 Minecraft)**
 
 #### Worldgen:

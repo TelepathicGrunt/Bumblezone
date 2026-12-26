@@ -36,10 +36,14 @@ public interface ArmorModelProvider {
 
     default @NotNull Model getFinalModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
         HumanoidModel<?> replacement = this.getModel(entity, stack, slot, original);
-        if (replacement != original) {
+        if (original == null) {
+            return replacement;
+        }
+        else if (replacement != original) {
             copyPropertiesTo(original, replacement);
             return replacement;
-        } else {
+        }
+        else {
             return original;
         }
     }

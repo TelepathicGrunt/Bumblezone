@@ -24,30 +24,25 @@ public class FlowerHeadwearModel extends HumanoidModel<LivingEntity> {
 
     public static final ModelLayerLocation FLOWER_HEADWEAR_LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(Bumblezone.MODID, "flower_headwear"), "flower_headwear");
 
-    protected final EquipmentSlot slot;
-    public LivingEntity entityLiving;
+    public ItemStack stack;
 
-    public FlowerHeadwearModel(ModelPart part, EquipmentSlot slot, LivingEntity livingEntity) {
+    public FlowerHeadwearModel(ModelPart part, ItemStack stack) {
         super(part);
-        this.slot = slot;
-        this.entityLiving = livingEntity;
+        this.stack = stack;
     }
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a) {
         setAllVisible(false);
 
-        if (slot == EquipmentSlot.HEAD && this.entityLiving != null) {
+        if (stack != null && stack.getItem() != Items.AIR) {
             head.visible = true;
             hat.visible = true;
 
             float red;
             float green;
             float blue;
-            ItemStack stack = this.entityLiving.getItemBySlot(slot);
-            if (stack.getItem() instanceof FlowerHeadwearHelmet flowerHeadwearHelmet &&
-                flowerHeadwearHelmet.hasCustomColor(stack))
-            {
+            if (stack.getItem() instanceof FlowerHeadwearHelmet && flowerHeadwearHelmet.hasCustomColor(stack)) {
                 int color = flowerHeadwearHelmet.getColor(stack);
                 red = GeneralUtils.getRed(color) / 255f;
                 green = GeneralUtils.getGreen(color) / 255f;

@@ -2,6 +2,7 @@ package com.telepathicgrunt.the_bumblezone.modcompat.forge;
 
 import com.telepathicgrunt.the_bumblezone.modcompat.BeekeeperCompat;
 import com.telepathicgrunt.the_bumblezone.modcompat.ModChecker;
+import net.forge.fml.loading.FMLEnvironment;
 
 import static com.telepathicgrunt.the_bumblezone.modcompat.ModChecker.loadupModCompat;
 import static com.telepathicgrunt.the_bumblezone.modcompat.ModChecker.printErrorToLogs;
@@ -89,6 +90,19 @@ public class ForgeModChecker {
             printErrorToLogs("classloading " + modid + " and so, mod compat done afterwards broke");
             e.printStackTrace();
         }
+
+
+        try {
+            if (FMLEnvironment.dist.isClient()) {
+                modid = "curios";
+                loadupModCompat(modid, () -> new CuriosClientCompat());
+            }
+        }
+        catch (Throwable e) {
+            printErrorToLogs("client classloading " + modid + " and so, mod compat done afterwards broke");
+            e.printStackTrace();
+        }
+
         ModChecker.setupModCompat();
     }
 }
