@@ -1,5 +1,5 @@
 name: Bug Report
-description: File a bug report.
+description: File a report about an issue, crash, or bug.
 labels: ["bug"]
 body:
   - type: input
