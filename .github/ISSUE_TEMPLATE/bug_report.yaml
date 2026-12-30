@@ -1,0 +1,54 @@
+name: Bug Report
+description: File a bug report.
+labels: ["bug"]
+body:
+  - type: input
+    id: mcversion
+    attributes:
+      label: What Minecraft version are you on?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: modloader
+    attributes:
+      label: What modloader are you using?
+      multiple: true
+      options:
+        - NeoForge
+        - Fabric
+        - Forge
+    validations:
+      required: true
+
+  - type: input
+    id: modversion
+    attributes:
+      label: What version of this mod are you using? (If in modpack, please give me link to download modpack here if possible)
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Description
+      description: >
+        A clear and concise description of what the bug is. 
+        (If the issue is visual, please provide screenshots or videos here too)
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Reproduction Steps
+      description: >
+        If known, please list steps to reproduce the behavior. More detail makes it easier for me to get the issue to happen and fix it.
+    validations:
+      required: false
+
+  - type: upload
+    attributes:
+      label: Log file
+      description: >
+        If this is about a crash or logs entries, please drag and drop the `latest.log` file to here from the `logs` folder.
+    validations:
+      required: false

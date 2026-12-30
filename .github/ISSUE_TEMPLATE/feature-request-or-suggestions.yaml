@@ -1,0 +1,15 @@
+name: Feature request or suggestions
+description: Suggest a new thing or change to the mod
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: What is your new feature request or suggestion?
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: What are the reasons for and against the idea?
+    validations:
+      required: true
