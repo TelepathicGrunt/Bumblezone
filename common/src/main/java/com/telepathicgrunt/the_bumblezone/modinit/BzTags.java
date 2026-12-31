@@ -37,6 +37,7 @@ public class BzTags {
     public static final TagKey<Block> CARPENTER_BEE_BOOTS_MINEABLES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "carpenter_bee_boots/mineables"));
     public static final TagKey<Block> CARPENTER_BEE_BOOTS_CLIMBABLES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "carpenter_bee_boots/climbables"));
     public static final TagKey<Block> HONEY_BEE_BOOTS_REMOVES_POLLEN_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "honey_bee_leggings/removes_pollen"));
+    public static final TagKey<Block> STICKY_GRABBY_CANNOT_ATTACH_TO_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "sticky_grabby/cannot_attach_to"));
     public static final TagKey<Block> DISALLOWED_POSITION_TRACKING_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "honey_compass/beehives_disallowed_from_position_tracking"));
     public static final TagKey<Block> FORCED_ALLOWED_POSITION_TRACKING_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "honey_compass/forced_allowed_position_tracking"));
     public static final TagKey<Block> HANGING_GARDEN_ALLOWED_FLOWERS_BLOCKS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "hanging_garden/allowed_flowers"));
@@ -148,6 +149,8 @@ public class BzTags {
     public static final TagKey<EntityType<?>> CANNON_BEES_DISALLOWED_BEE = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "bee_cannon/disallowed_bee_pickup"));
     public static final TagKey<EntityType<?>> STINGLESS_BEE_HELMET_FORCED_ALLOWED_PASSENGERS = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "stingless_bee_helmet/forced_allowed_passengers"));
     public static final TagKey<EntityType<?>> STINGLESS_BEE_HELMET_DISALLOWED_PASSENGERS = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "stingless_bee_helmet/disallowed_passengers"));
+    public static final TagKey<EntityType<?>> STICKY_GRABBY_CANNOT_ATTACH_TO_ENTITIES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "sticky_grabby/cannot_attach_to"));
+    public static final TagKey<EntityType<?>> STICKY_GRABBY_MAINTAIN_FULL_PULL_STRENGTH = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "sticky_grabby/maintain_full_pull_strength"));
     public static final TagKey<EntityType<?>> FORCED_BEE_ANGRY_AT = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "bee_aggression_in_dimension/always_angry_at"));
     public static final TagKey<EntityType<?>> FORCED_BEE_CALM_AT = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "bee_aggression_in_dimension/forced_calm_at"));
     public static final TagKey<EntityType<?>> HANGING_GARDENS_INITIAL_SPAWN_ENTITIES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Bumblezone.MODID, "hanging_garden/initial_spawn_entities"));

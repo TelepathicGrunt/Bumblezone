@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:capturing_not_supported",
+    "#c:bosses",
+    "minecraft:vex",
+    "the_bumblezone:sentry_watcher"
+  ]
+}

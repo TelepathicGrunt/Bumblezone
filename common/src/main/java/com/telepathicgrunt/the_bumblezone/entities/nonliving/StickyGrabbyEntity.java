@@ -4,6 +4,7 @@ import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
 import com.telepathicgrunt.the_bumblezone.modinit.BzDataComponents;
 import com.telepathicgrunt.the_bumblezone.modinit.BzEntities;
 import com.telepathicgrunt.the_bumblezone.modinit.BzSounds;
+import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
 import com.telepathicgrunt.the_bumblezone.utils.CollisionUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -314,12 +315,22 @@ public class StickyGrabbyEntity extends Projectile {
     }
 
     protected void pullEntity(Entity entity, Entity owner) {
-        // TODO: pull strength affected by entity size and tag for ignore size
+        double sizeModifier = owner.getBoundingBox().getSize();
+        double targetSize = entity.getBoundingBox().getSize();
+        if (!entity.is(BzTags.STICKY_GRABBY_MAINTAIN_FULL_PULL_STRENGTH)) {
+            if (targetSize > 0) {
+                sizeModifier = sizeModifier * (1 / targetSize);
+            }
+            else {
+                sizeModifier = 5;
+            }
+        }
+
         Vec3 delta = new Vec3(
                 owner.getX() - this.getX(),
                 owner.getY() - this.getY(),
                 owner.getZ() - this.getZ()
-        ).scale(0.1 * this.pullStrength);
+        ).scale(0.1 * this.pullStrength * Math.min(sizeModifier, 4));
         entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
         if (owner instanceof Player player) {
             player.swing(player.getUsedItemHand());
@@ -340,7 +351,10 @@ public class StickyGrabbyEntity extends Projectile {
 
     @Override
     protected void onHitEntity(EntityHitResult entityHitResult) {
-        // TODO: Tag for pullable entities
+        if (entityHitResult.getEntity().is(BzTags.STICKY_GRABBY_CANNOT_ATTACH_TO_ENTITIES) || this.isInWater()) {
+            return;
+        }
+
         super.onHitEntity(entityHitResult);
         if (!this.level().isClientSide()) {
             this.setNoGravity(true);
@@ -351,7 +365,11 @@ public class StickyGrabbyEntity extends Projectile {
 
     @Override
     protected void onHitBlock(BlockHitResult hitResult) {
-        // TODO: Tag for attachable blocks
+        BlockState state = this.level().getBlockState(hitResult.getBlockPos());
+        if (state.is(BzTags.STICKY_GRABBY_CANNOT_ATTACH_TO_BLOCKS) || this.isInWater()) {
+            return;
+        }
+
         super.onHitBlock(hitResult);
         if (!this.level().isClientSide() && this.getAttachedBlockTargetPosition().isEmpty()) {
             this.setNoGravity(true);
@@ -400,14 +418,14 @@ public class StickyGrabbyEntity extends Projectile {
         return (float) Math.max(speed, 8);
     }
 
-    private boolean checkCollision() {
+    private void checkCollision() {
         AABB collisionArea = this.getBoundingBox().expandTowards(this.getDeltaMovement());
         Level level = this.level();
 
         Entity firstCollidedEntity = CollisionUtils.getFirstEntityCollision(level, this, collisionArea, this::canHitEntity);
         if (firstCollidedEntity != null) {
             this.hitTargetOrDeflectSelf(new EntityHitResult(firstCollidedEntity));
-            return true;
+            return;
         }
 
         BlockPos firstCollidedBlockPos = CollisionUtils.getFirstBlockCollision(level, this, collisionArea);
@@ -417,10 +435,7 @@ public class StickyGrabbyEntity extends Projectile {
                     Direction.getApproximateNearest(this.getDeltaMovement()),
                     firstCollidedBlockPos,
                     false));
-            return true;
         }
-
-        return false;
     }
 
     @Override
