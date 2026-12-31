@@ -1,9 +1,18 @@
 ### **(V.7.20.0 Changes) (26.1.2 Minecraft)**
 
-// TODO: Advancement for Curative and Sticky grabby
-
 #### Items:
-Added Sticky Grabber item! (unfinished, needs textures, enchantments, and bugfixes)
+Added Sticky Grabber item! Craft it or find it in Bumblezone loot.
+ Right click to throw it and let it attach to blocks or entities! 
+ Right click again to pull other entities towards you (including items) or to pull yourself towards the attached block.
+ Cannot attach to blocks or entities in water. Mob pull strength is impacted by player size and attached entity size.
+ To detach quickly, switch to another item in hand.
+ Also adds entry to vanilla's stats screen for how many times you pulled.
+ Has the following tags for better control over behavior:
+ `the_bumblezone:sticky_grabby/cannot_attach_to` block tag
+ `the_bumblezone:sticky_grabby/cannot_attach_to` entity type tag
+ `the_bumblezone:sticky_grabby/maintain_full_pull_strength` entity type tag
+
+(unfinished, needs textures, enchantments)
 
 #### Enchantments:
 Added Curative armor treasure enchantment that will make Poison, Nausea, and Paralyzed effect wear off faster. 

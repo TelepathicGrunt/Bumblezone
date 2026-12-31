@@ -4,6 +4,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.telepathicgrunt.the_bumblezone.mixin.effects.MobEffectInstanceAccessor;
 import com.telepathicgrunt.the_bumblezone.mixin.entities.LivingEntityAccessor;
+import com.telepathicgrunt.the_bumblezone.modinit.BzCriterias;
+import com.telepathicgrunt.the_bumblezone.modinit.BzStats;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -26,6 +28,9 @@ public record CurativeEntityEffect(TagKey<MobEffect> curableEffectTag) implement
     @Override
     public void apply(ServerLevel serverLevel, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 position) {
         if (entity instanceof LivingEntity livingEntity) {
+            if (livingEntity instanceof ServerPlayer serverPlayer) {
+                BzCriterias.WEAR_CURATIVE_ARMOR.get().trigger(serverPlayer);
+            }
             for (MobEffectInstance mobEffectInstance : livingEntity.getActiveEffects()) {
                 if (mobEffectInstance.getEffect().is(curableEffectTag())) {
                     boolean decreased = false;

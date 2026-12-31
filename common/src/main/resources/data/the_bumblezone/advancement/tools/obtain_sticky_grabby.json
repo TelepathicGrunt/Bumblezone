@@ -1,0 +1,41 @@
+{
+  "parent": "the_bumblezone:combs_and_wax/comb_cutter_extra_drops",
+  "display": {
+    "icon": {
+      "id": "the_bumblezone:sticky_grabby"
+    },
+    "title": {
+      "translate": "advancements.the_bumblezone.obtain_sticky_grabby.title"
+    },
+    "description": {
+      "translate": "advancements.the_bumblezone.obtain_sticky_grabby.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 5
+  },
+  "criteria": {
+    "obtain_sticky_grabby": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "the_bumblezone:sticky_grabby"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtain_sticky_grabby"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

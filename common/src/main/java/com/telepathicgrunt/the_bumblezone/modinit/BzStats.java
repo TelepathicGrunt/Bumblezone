@@ -34,9 +34,9 @@ public class BzStats {
 
     public static void initStatEntries() {
         Stats.CUSTOM.get(CARPENTER_BEE_BOOTS_MINED_BLOCKS_RL.get(), StatFormatter.DEFAULT);
-        Stats.CUSTOM.get(CARPENTER_BEE_BOOTS_WALL_HANG_TIME_RL.get(), StatFormatter.DEFAULT);
+        Stats.CUSTOM.get(CARPENTER_BEE_BOOTS_WALL_HANG_TIME_RL.get(), StatFormatter.TIME);
         Stats.CUSTOM.get(STINGLESS_BEE_HELMET_BEE_RIDER_RL.get(), StatFormatter.DEFAULT);
-        Stats.CUSTOM.get(BUMBLE_BEE_CHESTPLATE_FLY_TIME_RL.get(), StatFormatter.DEFAULT);
+        Stats.CUSTOM.get(BUMBLE_BEE_CHESTPLATE_FLY_TIME_RL.get(), StatFormatter.TIME);
         Stats.CUSTOM.get(HONEY_BEE_LEGGINGS_FLOWER_POLLEN_RL.get(), StatFormatter.DEFAULT);
         Stats.CUSTOM.get(INTERACT_WITH_CRYSTALLINE_FLOWER_RL.get(), StatFormatter.DEFAULT);
         Stats.CUSTOM.get(INTERACT_WITH_BUZZING_BRIEFCASE_RL.get(), StatFormatter.DEFAULT);

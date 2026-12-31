@@ -83,6 +83,8 @@ public class BzCriterias {
     public static final RegistryEntry<GenericTrigger> ROYAL_JELLY_BLOCK_PISTON_TRIGGER = CRITERION_TRIGGERS.register("royal_jelly_block_piston", GenericTrigger::new);
     public static final RegistryEntry<GenericTrigger> SEMPITERNAL_SANCTUM_ENTER_WITH_BEE_ESSENCE_TRIGGER = CRITERION_TRIGGERS.register("sempiternal_sanctum_enter_with_bee_essence", GenericTrigger::new);
     public static final RegistryEntry<GenericTrigger> SENTRY_WATCHER_SPAWN_EGG_USED_TRIGGER = CRITERION_TRIGGERS.register("sentry_watcher_spawn_egg_used", GenericTrigger::new);
+    public static final RegistryEntry<GenericTrigger> STICKY_GRABBY_PULL_MOB = CRITERION_TRIGGERS.register("sticky_grabby_pull_mob", GenericTrigger::new);
+    public static final RegistryEntry<GenericTrigger> STICKY_GRABBY_PULL_OWNER = CRITERION_TRIGGERS.register("sticky_grabby_pull_owner", GenericTrigger::new);
     public static final RegistryEntry<GenericTrigger> STINGER_SPEAR_KILLED_WITH_WITHER_TRIGGER = CRITERION_TRIGGERS.register("stinger_spear_killed_with_wither", GenericTrigger::new);
     public static final RegistryEntry<GenericTrigger> STINGER_SPEAR_LONG_RANGE_KILL_TRIGGER = CRITERION_TRIGGERS.register("stinger_spear_long_range_kill", GenericTrigger::new);
     public static final RegistryEntry<GenericTrigger> STINGER_SPEAR_PARALYZE_BOSS_TRIGGER = CRITERION_TRIGGERS.register("stinger_spear_paralyze_boss", GenericTrigger::new);
@@ -96,4 +98,5 @@ public class BzCriterias {
     public static final RegistryEntry<GenericTrigger> TELEPORT_TO_BUMBLEZONE_PISTON_TRIGGER = CRITERION_TRIGGERS.register("teleport_to_bumblezone_piston", GenericTrigger::new);
     public static final RegistryEntry<GenericTrigger> TRIGGER_REDSTONE_HONEY_WEB_TRIGGER = CRITERION_TRIGGERS.register("trigger_redstone_honey_web", GenericTrigger::new);
     public static final RegistryEntry<CounterTrigger> VARIANT_BEE_BRIEFCASE_CAPTURE_TRIGGER = CRITERION_TRIGGERS.register("variant_bee_briefcase_capture", CounterTrigger::new);
+    public static final RegistryEntry<GenericTrigger> WEAR_CURATIVE_ARMOR = CRITERION_TRIGGERS.register("wear_curative_armor", GenericTrigger::new);
 }

@@ -1,0 +1,37 @@
+{
+  "parent": "the_bumblezone:armor/warrior_bee",
+  "display": {
+    "icon": {
+      "id": "the_bumblezone:stingless_bee_helmet_1",
+      "components": {
+        "minecraft:enchantments": {
+          "the_bumblezone:curative": 1
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.the_bumblezone.wear_curative_armor.title"
+    },
+    "description": {
+      "translate": "advancements.the_bumblezone.wear_curative_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 5
+  },
+  "criteria": {
+    "wear_curative_armor": {
+      "trigger": "the_bumblezone:wear_curative_armor"
+    }
+  },
+  "requirements": [
+    [
+      "wear_curative_armor"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

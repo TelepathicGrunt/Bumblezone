@@ -1,9 +1,12 @@
 package com.telepathicgrunt.the_bumblezone.entities.nonliving;
 
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
+import com.telepathicgrunt.the_bumblezone.modinit.BzCriterias;
 import com.telepathicgrunt.the_bumblezone.modinit.BzDataComponents;
 import com.telepathicgrunt.the_bumblezone.modinit.BzEntities;
+import com.telepathicgrunt.the_bumblezone.modinit.BzItems;
 import com.telepathicgrunt.the_bumblezone.modinit.BzSounds;
+import com.telepathicgrunt.the_bumblezone.modinit.BzStats;
 import com.telepathicgrunt.the_bumblezone.modinit.BzTags;
 import com.telepathicgrunt.the_bumblezone.utils.CollisionUtils;
 import net.minecraft.core.BlockPos;
@@ -12,6 +15,8 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityReference;
@@ -265,8 +270,10 @@ public class StickyGrabbyEntity extends Projectile {
                     Entity attachedTarget = this.level().getEntity(this.getAttachedEntityTargetUUID().get().getUUID());
                     if (attachedTarget != null) {
                         this.pullEntity(attachedTarget, owner);
-
-                        // TODO: add advancement here
+                        if (owner instanceof ServerPlayer serverPlayer) {
+                            BzCriterias.STICKY_GRABBY_PULL_MOB.get().trigger(serverPlayer);
+                            serverPlayer.awardStat(Stats.ITEM_USED.get(BzItems.STICKY_GRABBY.get()));
+                        }
                         this.level().broadcastEntityEvent(this, PULL_TARGET_BYTE);
                     }
                     else {
@@ -275,8 +282,12 @@ public class StickyGrabbyEntity extends Projectile {
                 }
                 else if (this.getAttachedBlockTargetPosition().isPresent()) {
                     this.pullOwner(owner);
-
-                    // TODO: add advancement here
+                    if (owner instanceof ServerPlayer serverPlayer) {
+                        if (this.getAttachedBlockTargetPosition().get().getY() - serverPlayer.position().y() > 5) {
+                            BzCriterias.STICKY_GRABBY_PULL_OWNER.get().trigger(serverPlayer);
+                        }
+                        serverPlayer.awardStat(Stats.ITEM_USED.get(BzItems.STICKY_GRABBY.get()));
+                    }
                     this.level().broadcastEntityEvent(this, PULL_OWNER_BYTE);
                 }
                 else {
@@ -419,6 +430,10 @@ public class StickyGrabbyEntity extends Projectile {
     }
 
     private void checkCollision() {
+        if (this.tickCount <= 1) {
+            return;
+        }
+        
         AABB collisionArea = this.getBoundingBox().expandTowards(this.getDeltaMovement());
         Level level = this.level();
 
