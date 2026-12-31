@@ -78,7 +78,6 @@
     "loot.LootContextAccessor",
     "loot.LootParamsMixin",
     "util.AABBAccessor",
-    "util.ProjectileUtilAccessor",
     "world.BiomeManagerAccessor",
     "world.JigsawJunctionAccessor",
     "world.LevelMixin",

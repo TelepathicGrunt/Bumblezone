@@ -1,11 +1,12 @@
 package com.telepathicgrunt.the_bumblezone.entities.nonliving;
 
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
-import com.telepathicgrunt.the_bumblezone.mixin.util.ProjectileUtilAccessor;
 import com.telepathicgrunt.the_bumblezone.modinit.BzDataComponents;
 import com.telepathicgrunt.the_bumblezone.modinit.BzEntities;
 import com.telepathicgrunt.the_bumblezone.modinit.BzSounds;
+import com.telepathicgrunt.the_bumblezone.utils.CollisionUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -21,7 +22,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
@@ -30,7 +30,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
@@ -174,7 +173,7 @@ public class StickyGrabbyEntity extends Projectile {
 
         Optional<BlockPos> attachedBlockTarget = this.getAttachedBlockTargetPosition();
         if (attachedBlockTarget.isPresent()) {
-            this.addDeltaMovement(Vec3.ZERO);
+            this.setDeltaMovement(Vec3.ZERO);
 
             BlockState blockState = this.level().getBlockState(attachedBlockTarget.get());
             Entity owner = this.level().getEntity(ownerEntityUUID.get().getUUID());
@@ -189,14 +188,13 @@ public class StickyGrabbyEntity extends Projectile {
         if (attachedBlockTarget.isEmpty() && attachedEntityUuid.isEmpty()) {
             this.getInterpolation().interpolate();
             super.tick();
-            this.checkCollision();
-
             BlockPos blockPos = this.blockPosition();
             FluidState fluidState = this.level().getFluidState(blockPos);
             if (!this.onGround()) {
                 this.setDeltaMovement(this.getDeltaMovement().add(0.0, fluidState.isEmpty() ? -0.03 : -0.001, 0.0));
             }
 
+            this.checkCollision();
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.applyEffectsFromBlocks();
             this.updateRotation();
@@ -208,7 +206,6 @@ public class StickyGrabbyEntity extends Projectile {
             this.setDeltaMovement(this.getDeltaMovement().scale(inertia));
             this.reapplyPosition();
         }
-
     }
 
     private boolean shouldStopBeingThrown(Player owner) {
@@ -362,6 +359,34 @@ public class StickyGrabbyEntity extends Projectile {
             this.setAttachedBlockTargetPosition(hitResult.getBlockPos());
             this.playSound(BzSounds.STICKY_GRABBY_STICKS.get(), 1.0F, (this.getRandom().nextFloat() * 0.1F) + 0.9F);
         }
+
+        Vec3 oldPosition = this.position();
+        Vec3 directionToEntity = oldPosition.subtract(hitResult.getLocation()).normalize().scale(0.25D); // hit location is center of block. We want to be 0.5 block off center.
+        Vec3 targetLocation = hitResult.getLocation().add(directionToEntity);
+        this.move(MoverType.SELF, this.getDeltaMovement());
+        Vec3 nearestPoint = nearestPointOnLine(oldPosition, this.position(), targetLocation);
+        this.setPos(nearestPoint);
+        this.setDeltaMovement(Vec3.ZERO);
+    }
+
+    private static Vec3 nearestPointOnLine(Vec3 source, Vec3 dest, Vec3 target) {
+        double apx = target.x() - source.x();
+        double apy = target.y() - source.y();
+        double apz = target.z() - source.z();
+        double abx = dest.x() - source.x();
+        double aby = dest.y() - source.y();
+        double abz = dest.z() - source.z();
+
+        double ab3 = abx * abx + aby * aby + abz * abz;
+        double ap_ab = apx * abx + apy * aby + apz * abz;
+        double t = ap_ab / ab3;
+        if (t < 0) {
+            t = 0;
+        }
+        else if (t > 1) {
+            t = 1;
+        }
+        return new Vec3(source.x() + abx * t, source.y() + aby * t, source.z() + abz * t);
     }
 
     @Override
@@ -375,19 +400,33 @@ public class StickyGrabbyEntity extends Projectile {
         return (float) Math.max(speed, 8);
     }
 
-    private void checkCollision() {
-        Vec3 movement = this.getDeltaMovement().scale(1.1F);
+    private boolean checkCollision() {
+        AABB collisionArea = this.getBoundingBox().expandTowards(this.getDeltaMovement());
         Level level = this.level();
-        Vec3 from = this.position();
-        float computeMargin = Math.clamp((this.tickCount - 2) / 20.0F, 0.0F, 0.5F);
-        HitResult hitResult = ProjectileUtilAccessor.bumblezone$callGetHitResult(from, this, this::canHitEntity, movement, level, computeMargin, ClipContext.Block.COLLIDER);
-        this.hitTargetOrDeflectSelf(hitResult);
+
+        Entity firstCollidedEntity = CollisionUtils.getFirstEntityCollision(level, this, collisionArea, this::canHitEntity);
+        if (firstCollidedEntity != null) {
+            this.hitTargetOrDeflectSelf(new EntityHitResult(firstCollidedEntity));
+            return true;
+        }
+
+        BlockPos firstCollidedBlockPos = CollisionUtils.getFirstBlockCollision(level, this, collisionArea);
+        if (firstCollidedBlockPos != null) {
+            this.hitTargetOrDeflectSelf(new BlockHitResult(
+                    firstCollidedBlockPos.getCenter(),
+                    Direction.getApproximateNearest(this.getDeltaMovement()),
+                    firstCollidedBlockPos,
+                    false));
+            return true;
+        }
+
+        return false;
     }
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return (super.canHitEntity(entity) && !this.ownedBy(entity))
-                || (entity.isAlive() && entity instanceof ItemEntity);
+        return ((super.canHitEntity(entity) && !this.ownedBy(entity)) || (entity.isAlive() && entity instanceof ItemEntity))
+                && !this.isPassengerOfSameVehicle(entity);
     }
 
     @Override
