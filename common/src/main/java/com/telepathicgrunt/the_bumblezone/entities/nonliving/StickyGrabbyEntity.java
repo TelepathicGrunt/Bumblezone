@@ -1,6 +1,7 @@
 package com.telepathicgrunt.the_bumblezone.entities.nonliving;
 
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
+import com.telepathicgrunt.the_bumblezone.mixin.util.ProjectileUtilAccessor;
 import com.telepathicgrunt.the_bumblezone.modinit.BzDataComponents;
 import com.telepathicgrunt.the_bumblezone.modinit.BzEntities;
 import com.telepathicgrunt.the_bumblezone.modinit.BzSounds;
@@ -9,8 +10,6 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityReference;
@@ -20,10 +19,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
@@ -378,13 +376,18 @@ public class StickyGrabbyEntity extends Projectile {
     }
 
     private void checkCollision() {
-        HitResult hitResult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+        Vec3 movement = this.getDeltaMovement().scale(1.1F);
+        Level level = this.level();
+        Vec3 from = this.position();
+        float computeMargin = Math.clamp((this.tickCount - 2) / 20.0F, 0.0F, 0.5F);
+        HitResult hitResult = ProjectileUtilAccessor.bumblezone$callGetHitResult(from, this, this::canHitEntity, movement, level, computeMargin, ClipContext.Block.COLLIDER);
         this.hitTargetOrDeflectSelf(hitResult);
     }
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return super.canHitEntity(entity) || entity.isAlive() && entity instanceof ItemEntity;
+        return (super.canHitEntity(entity) && !this.ownedBy(entity))
+                || (entity.isAlive() && entity instanceof ItemEntity);
     }
 
     @Override
