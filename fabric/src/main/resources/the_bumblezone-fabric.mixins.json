@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.telepathicgrunt.the_bumblezone.mixin.fabric",
+  "package": "com.telepathicgrunt.the_bumblezone.fabric.mixin",
   "compatibilityLevel": "JAVA_25",
   "injectors": {
     "defaultRequire": 1

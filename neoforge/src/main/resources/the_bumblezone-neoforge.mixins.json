@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.telepathicgrunt.the_bumblezone.mixin.neoforge",
+  "package": "com.telepathicgrunt.the_bumblezone.neoforge.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "blocks.BlockExtensionMixin",

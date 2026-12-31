@@ -19,16 +19,16 @@
     "environment": "*",
     "entrypoints": {
         "main": [
-            "com.telepathicgrunt.the_bumblezone.fabric.BumblezoneFabric"
+          "com.telepathicgrunt.the_bumblezone.fabric.entrypoints.BumblezoneFabric"
         ],
         "client": [
-            "com.telepathicgrunt.the_bumblezone.fabric.BumblezoneFabricClient"
+            "com.telepathicgrunt.the_bumblezone.fabric.entrypoints.BumblezoneFabricClient"
         ],
         "server": [
-            "com.telepathicgrunt.the_bumblezone.fabric.BumblezoneFabricServer"
+          "com.telepathicgrunt.the_bumblezone.fabric.entrypoints.BumblezoneFabricServer"
         ],
         "modmenu": [
-            "com.telepathicgrunt.the_bumblezone.configs.fabric.ModMenuCompat"
+            "com.telepathicgrunt.the_bumblezone.fabric.configs.ModMenuCompat"
         ],
         "jei_mod_plugin": [
             "com.telepathicgrunt.the_bumblezone.modcompat.recipeviewers.jei.JEIIntegration"
@@ -37,7 +37,7 @@
             "com.telepathicgrunt.the_bumblezone.modcompat.recipeviewers.rrv.RRVIntegration"
         ],
         "rei_client": [
-            "com.telepathicgrunt.the_bumblezone.modcompat.REIIntegration"
+            "com.telepathicgrunt.the_bumblezone.fabric.modcompat.REIIntegration"
         ]
     },
     "mixins": [
