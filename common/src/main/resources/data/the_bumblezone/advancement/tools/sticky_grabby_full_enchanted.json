@@ -1,0 +1,53 @@
+{
+  "parent": "the_bumblezone:tools/sticky_grabby_pull_mob",
+  "display": {
+    "icon": {
+      "id": "the_bumblezone:sticky_grabby",
+      "components": {
+        "minecraft:enchantments": {
+          "the_bumblezone:quick_hands": 3,
+          "the_bumblezone:tug_of_war": 3
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.the_bumblezone.sticky_grabby_full_enchanted.title"
+    },
+    "description": {
+      "translate": "advancements.the_bumblezone.sticky_grabby_full_enchanted.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 10
+  },
+  "criteria": {
+    "sticky_grabby_full_enchanted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "the_bumblezone:sticky_grabby"
+            ],
+            "components": {
+              "minecraft:enchantments": {
+                "the_bumblezone:quick_hands": 3,
+                "the_bumblezone:tug_of_war": 3
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sticky_grabby_full_enchanted"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

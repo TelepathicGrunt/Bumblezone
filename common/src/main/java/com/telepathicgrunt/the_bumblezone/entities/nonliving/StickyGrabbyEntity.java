@@ -1,8 +1,11 @@
 package com.telepathicgrunt.the_bumblezone.entities.nonliving;
 
+import com.mojang.datafixers.util.Pair;
+import com.telepathicgrunt.the_bumblezone.enchantments.datacomponents.TugOfWarMarker;
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
 import com.telepathicgrunt.the_bumblezone.modinit.BzCriterias;
 import com.telepathicgrunt.the_bumblezone.modinit.BzDataComponents;
+import com.telepathicgrunt.the_bumblezone.modinit.BzEnchantments;
 import com.telepathicgrunt.the_bumblezone.modinit.BzEntities;
 import com.telepathicgrunt.the_bumblezone.modinit.BzItems;
 import com.telepathicgrunt.the_bumblezone.modinit.BzSounds;
@@ -28,6 +31,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
@@ -46,28 +50,28 @@ public class StickyGrabbyEntity extends Projectile {
     private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> OWNER_ENTITY = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
     private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> ATTACHED_ENTITY_TARGET = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
     private static final EntityDataAccessor<Optional<BlockPos>> ATTACHED_BLOCK_TARGET = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    private static final EntityDataAccessor<Float> PULL_STRENGTH = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> TRAVERSAL_STRENGTH = SynchedEntityData.defineId(StickyGrabbyEntity.class, EntityDataSerializers.FLOAT);
 
     public static byte PULL_TARGET_BYTE = (byte)243;
     public static byte PULL_OWNER_BYTE = (byte)244;
     public static int MAX_DISTANCE_FROM_OWNER = 2400;
+    public static float DEFAULT_THROW_STRENGTH = 0.9F;
+    public static float DEFAULT_PULL_STRENGTH = 1F;
+    public static float DEFAULT_TRAVERSAL_STRENGTH = 0.5F;
 
-    private final double pullStrength;
-    private final double traversalStrength;
-    private final double throwStrength;
     private final InterpolationHandler interpolationHandler = new InterpolationHandler(this);
 
     public StickyGrabbyEntity(EntityType<? extends StickyGrabbyEntity> entityType, Level world) {
         super(entityType, world);
-        this.pullStrength = 1;
-        this.traversalStrength = 1;
-        this.throwStrength = 1;
+        this.entityData.set(PULL_STRENGTH, DEFAULT_PULL_STRENGTH);
+        this.entityData.set(TRAVERSAL_STRENGTH, DEFAULT_TRAVERSAL_STRENGTH);
     }
 
     public StickyGrabbyEntity(Level level, Player player, double throwStrength, double pullStrength, double traversalStrength) {
         super(BzEntities.STICKY_GRABBY_ENTITY.get(), level);
-        this.pullStrength = pullStrength;
-        this.traversalStrength = traversalStrength;
-        this.throwStrength = throwStrength;
+        this.entityData.set(PULL_STRENGTH, (float)pullStrength);
+        this.entityData.set(TRAVERSAL_STRENGTH, (float)traversalStrength);
         this.setOwner(player);
         this.setOwnerEntityUUID(player.getUUID());
         float xRot1 = player.getXRot();
@@ -80,13 +84,13 @@ public class StickyGrabbyEntity extends Projectile {
         double y1 = player.getEyeY();
         double z1 = player.getZ() - yCos * 0.3;
         this.snapTo(x1, y1, z1, yRot1, xRot1);
-        Vec3 newMovement = new Vec3(-ySin, Mth.clamp(-(xSin / xCos), -5.0F, 5.0F), -yCos);
+        Vec3 newMovement = new Vec3(-ySin * Math.abs(xCos), xSin, -yCos * Math.abs(xCos));
         double dist = newMovement.length();
         newMovement = newMovement.multiply(
                 1.5f / dist + this.random.triangle(0.5, 0.0103365),
                 1.5f / dist + this.random.triangle(0.5, 0.0103365),
                 1.5f / dist + this.random.triangle(0.5, 0.0103365)
-        ).scale(this.throwStrength);
+        ).scale(throwStrength);
         this.setDeltaMovement(newMovement);
         this.setYRot((float)(Mth.atan2(newMovement.x, newMovement.z) * 180.0F / (float)Math.PI));
         this.setXRot((float)(Mth.atan2(newMovement.y, newMovement.horizontalDistance()) * 180.0F / (float)Math.PI));
@@ -99,6 +103,8 @@ public class StickyGrabbyEntity extends Projectile {
         builder.define(OWNER_ENTITY, Optional.empty());
         builder.define(ATTACHED_ENTITY_TARGET, Optional.empty());
         builder.define(ATTACHED_BLOCK_TARGET, Optional.empty());
+        builder.define(PULL_STRENGTH, DEFAULT_PULL_STRENGTH);
+        builder.define(TRAVERSAL_STRENGTH, DEFAULT_TRAVERSAL_STRENGTH);
     }
 
     public Optional<EntityReference<LivingEntity>> getOwnerEntityUUID() {
@@ -341,7 +347,7 @@ public class StickyGrabbyEntity extends Projectile {
                 owner.getX() - this.getX(),
                 owner.getY() - this.getY(),
                 owner.getZ() - this.getZ()
-        ).scale(0.1 * this.pullStrength * Math.min(sizeModifier, 4));
+        ).scale(0.065D * this.entityData.get(PULL_STRENGTH) * Math.min(sizeModifier, 10D));
         entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
         if (owner instanceof Player player) {
             player.swing(player.getUsedItemHand());
@@ -353,8 +359,9 @@ public class StickyGrabbyEntity extends Projectile {
                 this.getX() - owner.getX(),
                 this.getY() - owner.getY(),
                 this.getZ() - owner.getZ()
-        ).normalize().scale(0.5 * this.traversalStrength);
-        owner.setDeltaMovement(owner.getDeltaMovement().add(delta));
+        ).normalize();
+        Vec3 scaledPull = delta.scale(this.entityData.get(TRAVERSAL_STRENGTH));
+        owner.setDeltaMovement(owner.getDeltaMovement().add(scaledPull));
         if (owner instanceof Player player) {
             player.swing(player.getUsedItemHand());
         }
@@ -433,7 +440,7 @@ public class StickyGrabbyEntity extends Projectile {
         if (this.tickCount <= 1) {
             return;
         }
-        
+
         AABB collisionArea = this.getBoundingBox().expandTowards(this.getDeltaMovement());
         Level level = this.level();
 

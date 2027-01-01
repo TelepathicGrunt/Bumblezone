@@ -1,8 +1,12 @@
 package com.telepathicgrunt.the_bumblezone.items;
 
+import com.mojang.datafixers.util.Pair;
+import com.telepathicgrunt.the_bumblezone.enchantments.datacomponents.QuickHandsMarker;
+import com.telepathicgrunt.the_bumblezone.enchantments.datacomponents.TugOfWarMarker;
 import com.telepathicgrunt.the_bumblezone.entities.nonliving.StickyGrabbyEntity;
 import com.telepathicgrunt.the_bumblezone.items.datacomponents.StickyGrabbyData;
 import com.telepathicgrunt.the_bumblezone.modinit.BzDataComponents;
+import com.telepathicgrunt.the_bumblezone.modinit.BzEnchantments;
 import com.telepathicgrunt.the_bumblezone.modinit.BzSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -14,6 +18,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jspecify.annotations.Nullable;
@@ -22,6 +27,7 @@ public class StickyGrabby extends Item {
     public StickyGrabby(Properties properties) {
         super(properties
                 .stacksTo(1)
+                .enchantable(1)
                 .component(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData())
         );
     }
@@ -80,9 +86,17 @@ public class StickyGrabby extends Item {
         if (!pulled) {
             if (!level.isClientSide() && stickyGrabbyData != null && !stickyGrabbyData.thrown()) {
                 level.playSound(null, player.blockPosition(), BzSounds.STICKY_GRABBY_THROWS.get(), SoundSource.PLAYERS, 1.0F, (player.getRandom().nextFloat() * 0.1F) + 0.9F);
-                // TODO: Enchantment to increase throw speed
-                // TODO: enchantment to increase pull power
-                StickyGrabbyEntity stickyGrabbyEntity = new StickyGrabbyEntity(level, player, 1, 1, 1);
+
+                Pair<TugOfWarMarker, Integer> tugOfWarEnchantmentData = EnchantmentHelper.getHighestLevel(itemStack, BzEnchantments.TUG_OF_WAR_MARKER.get());
+                Pair<QuickHandsMarker, Integer> quickHandsEnchantmentData = EnchantmentHelper.getHighestLevel(itemStack, BzEnchantments.QUICK_HANDS_MARKER.get());
+
+                StickyGrabbyEntity stickyGrabbyEntity = new StickyGrabbyEntity(
+                        level,
+                        player,
+                        quickHandsEnchantmentData == null ? StickyGrabbyEntity.DEFAULT_THROW_STRENGTH : (quickHandsEnchantmentData.getFirst().speedIncreasePerLevel() * quickHandsEnchantmentData.getSecond().floatValue()) + StickyGrabbyEntity.DEFAULT_THROW_STRENGTH,
+                        tugOfWarEnchantmentData == null ? StickyGrabbyEntity.DEFAULT_PULL_STRENGTH : (tugOfWarEnchantmentData.getFirst().mobPullStrengthIncreasePerLevel() * tugOfWarEnchantmentData.getSecond().floatValue()) + StickyGrabbyEntity.DEFAULT_PULL_STRENGTH,
+                        tugOfWarEnchantmentData == null ? StickyGrabbyEntity.DEFAULT_TRAVERSAL_STRENGTH : (tugOfWarEnchantmentData.getFirst().playerPullStrengthIncreasePerLevel() * tugOfWarEnchantmentData.getSecond().floatValue()) + StickyGrabbyEntity.DEFAULT_TRAVERSAL_STRENGTH);
+
                 level.addFreshEntity(stickyGrabbyEntity);
 
                 itemStack.set(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData(stickyGrabbyEntity.getUUID()));

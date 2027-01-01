@@ -1,0 +1,27 @@
+{
+  "description": {
+    "translate": "enchantment.the_bumblezone.tug_of_war"
+  },
+  "supported_items": "#the_bumblezone:enchantable/tug_of_war",
+  "slots": [
+    "mainhand",
+    "offhand"
+  ],
+  "weight": 1,
+  "max_level": 3,
+  "anvil_cost": 7,
+  "max_cost": {
+    "base": 15,
+    "per_level_above_first": 8
+  },
+  "min_cost": {
+    "base": 7,
+    "per_level_above_first": 8
+  },
+  "effects": {
+    "the_bumblezone:tug_of_war": {
+      "mob_pull_strength_increase_per_level": 1,
+      "player_pull_strength_increase_per_level": 0.25
+    }
+  }
+}

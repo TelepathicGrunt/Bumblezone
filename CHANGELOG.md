@@ -12,7 +12,7 @@ Added Sticky Grabber item! Craft it or find it in Bumblezone loot.
  `the_bumblezone:sticky_grabby/cannot_attach_to` entity type tag
  `the_bumblezone:sticky_grabby/maintain_full_pull_strength` entity type tag
 
-(unfinished, needs textures, enchantments)
+(unfinished, needs textures)
 
 #### Enchantments:
 Added Curative armor treasure enchantment that will make Poison, Nausea, and Paralyzed effect wear off faster. 
@@ -25,6 +25,9 @@ Hive Lifeline now shows up very rarely on Bumblezone armor in Bumblezone structu
 The above two enchantments showing up in Bumblezone loot tables is controlled by these enchantment tags:
  `the_bumblezone:structures/on_random_armor_loot`
  `the_bumblezone:structures/on_random_armor_loot_rare`
+
+Added Quick Hands and Tug Of War enchantments that only apply to the new Sticky Grabby item.
+ The enchantments change how fast/far the item can be thrown and how strong it's pull behavior is.
 
 #### Blocks:
 Crystalline Flower now has `the_bumblezone:crystalline_flower/weakly_allowed_enchantments` enchantment tag for making enchantments

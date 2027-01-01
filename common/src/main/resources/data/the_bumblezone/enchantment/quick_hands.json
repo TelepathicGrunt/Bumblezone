@@ -1,0 +1,26 @@
+{
+  "description": {
+    "translate": "enchantment.the_bumblezone.quick_hands"
+  },
+  "supported_items": "#the_bumblezone:enchantable/quick_hands",
+  "slots": [
+    "mainhand",
+    "offhand"
+  ],
+  "weight": 2,
+  "max_level": 3,
+  "anvil_cost": 2,
+  "max_cost": {
+    "base": 10,
+    "per_level_above_first": 8
+  },
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 8
+  },
+  "effects": {
+    "the_bumblezone:quick_hands": {
+      "speed_increase_per_level": 0.25
+    }
+  }
+}
