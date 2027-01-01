@@ -56,6 +56,7 @@ public class StickyGrabbyEntity extends Projectile {
     public static byte PULL_TARGET_BYTE = (byte)243;
     public static byte PULL_OWNER_BYTE = (byte)244;
     public static int MAX_DISTANCE_FROM_OWNER = 2400;
+    public static float MIN_DISTANCE_FROM_OWNER = 2.5F;
     public static float DEFAULT_THROW_STRENGTH = 0.9F;
     public static float DEFAULT_PULL_STRENGTH = 1F;
     public static float DEFAULT_TRAVERSAL_STRENGTH = 0.5F;
@@ -157,16 +158,16 @@ public class StickyGrabbyEntity extends Projectile {
         if (ownerEntityUUID.isPresent()) {
             Entity owner = this.level().getEntity(ownerEntityUUID.get().getUUID());
             if (owner == null) {
-                this.discard();
+                if (!this.level().isClientSide()) this.discard();
                 return;
             }
             else if (owner instanceof Player player && shouldStopBeingThrown(player)) {
-                this.discard();
+                if (!this.level().isClientSide()) this.discard();
                 return;
             }
         }
         else {
-            this.discard();
+            if (!this.level().isClientSide()) this.discard();
             return;
         }
 
@@ -231,7 +232,7 @@ public class StickyGrabbyEntity extends Projectile {
                 stickyGrabbyData.spawnedHand().isPresent() &&
                 stickyGrabbyData.spawnedHand().get().equals(this.uuid))
             {
-                if (this.tickCount > 5 && this.distanceTo(owner) < 3) {
+                if (this.tickCount > 5 && this.distanceTo(owner) < MIN_DISTANCE_FROM_OWNER) {
                     selectedItem.set(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData());
                     return true;
                 }
@@ -267,7 +268,7 @@ public class StickyGrabbyEntity extends Projectile {
         if (this.getOwnerEntityUUID().isPresent()) {
             Entity owner = this.level().getEntity(this.getOwnerEntityUUID().get().getUUID());
             if (owner == null) {
-                this.discard();
+                if (!this.level().isClientSide()) this.discard();
                 return;
             }
 
@@ -297,7 +298,7 @@ public class StickyGrabbyEntity extends Projectile {
                     this.level().broadcastEntityEvent(this, PULL_OWNER_BYTE);
                 }
                 else {
-                    this.discard();
+                    if (!this.level().isClientSide()) this.discard();
                 }
             }
         }
@@ -309,7 +310,6 @@ public class StickyGrabbyEntity extends Projectile {
             Entity attachedTarget = this.level().getEntity(this.getAttachedEntityTargetUUID().get().getUUID());
             Entity owner = this.level().getEntity(this.getOwnerEntityUUID().get().getUUID());
             if (owner == null) {
-                this.discard();
                 return;
             }
 
@@ -320,7 +320,6 @@ public class StickyGrabbyEntity extends Projectile {
         else if (id == PULL_OWNER_BYTE && this.level().isClientSide() && this.getAttachedBlockTargetPosition().isPresent()) {
             Entity owner = this.level().getEntity(this.getOwnerEntityUUID().get().getUUID());
             if (owner == null) {
-                this.discard();
                 return;
             }
 

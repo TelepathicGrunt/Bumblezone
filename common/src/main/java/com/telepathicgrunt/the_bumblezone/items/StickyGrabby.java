@@ -49,6 +49,21 @@ public class StickyGrabby extends Item {
             return;
         }
 
+        if (owner instanceof Player player && player.isCrouching()) {
+            StickyGrabbyData stickyGrabbyData = itemStack.get(BzDataComponents.STICKY_GRABBY_DATA.get());
+            if (stickyGrabbyData != null && stickyGrabbyData.spawnedHand().isPresent()) {
+                Entity uncheckedStickyGrabbyEntity = level.getEntity(stickyGrabbyData.spawnedHand().get());
+                if (uncheckedStickyGrabbyEntity instanceof StickyGrabbyEntity stickyGrabbyEntity) {
+                    // Crouching detaches hand
+                    if (stickyGrabbyEntity.getAttachedBlockTargetPosition().isPresent() || stickyGrabbyEntity.getAttachedEntityTargetUUID().isPresent()) {
+                        uncheckedStickyGrabbyEntity.discard();
+                        itemStack.set(BzDataComponents.STICKY_GRABBY_DATA.get(), new StickyGrabbyData());
+                        return;
+                    }
+                }
+            }
+        }
+
         // Make sure hand exists in world
         StickyGrabbyData stickyGrabbyData = itemStack.get(BzDataComponents.STICKY_GRABBY_DATA.get());
         if (stickyGrabbyData != null && stickyGrabbyData.spawnedHand().isPresent()) {
